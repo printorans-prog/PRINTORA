@@ -1,51 +1,162 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Printora - Custom printing and branding</title>
+<title>Printora - Wear your idea</title>
 <script src="config.js"></script>
 <style>
-:root{--bg:#0d0b1f;--fg:#f6f4ff;--mut:#a9a4cc;--pink:#ff3d8b;--yel:#ffd23f;--cy:#2de2e6;--card:#181538}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,Segoe UI,Roboto,sans-serif}
-nav{display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,5vw,64px)}
-nav b{font-size:26px;letter-spacing:-.02em}
-nav a{color:var(--fg);text-decoration:none;margin-left:20px}
-.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center;padding:20px clamp(16px,5vw,64px) 60px;min-height:80vh}
-h1{font-size:clamp(40px,7vw,84px);line-height:1;margin:0 0 16px;letter-spacing:-.03em}
-h1 span{background:linear-gradient(90deg,var(--pink),var(--yel));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:var(--mut);max-width:46ch}
-.btn{display:inline-block;padding:14px 26px;border-radius:999px;background:var(--pink);color:#fff;text-decoration:none;font-weight:700;margin:8px 10px 0 0}
-.btn.alt{background:none;border:2px solid var(--cy);color:var(--cy)}
-.stage{perspective:900px;height:420px;display:grid;place-items:center}
-.tee{width:260px;height:300px;position:relative;transform-style:preserve-3d;animation:spin 9s linear infinite}
-.face{position:absolute;inset:0;border-radius:24px;display:grid;place-items:center;font-size:48px;font-weight:900;backface-visibility:hidden}
-.f{background:linear-gradient(135deg,var(--pink),#7b2ff7);transform:translateZ(30px)}
-.b{background:linear-gradient(135deg,var(--cy),#1f6fff);transform:rotateY(180deg) translateZ(30px)}
-@keyframes spin{to{transform:rotateY(360deg)}}
-.float{animation:bob 4s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-14px)}}
-section{padding:50px clamp(16px,5vw,64px)}
-h2{font-size:clamp(28px,4vw,44px);margin:0 0 24px}
+:root{--bg:#0B0B0B;--fg:#f7f5ff;--mut:#b8b3c9;--pink:#FF2DAB;--lime:#D4FF3F;--card:#16141a;--bd:#2a2630}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,Segoe UI,Roboto,sans-serif;overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,5vw,64px);background:rgba(11,11,11,.7);backdrop-filter:blur(10px)}
+nav b{font-size:26px;letter-spacing:-.03em}nav b i{color:var(--pink);font-style:normal}
+nav a{color:var(--fg);text-decoration:none;margin-left:20px;font-weight:600}nav a:hover{color:var(--lime)}
+.btn{display:inline-block;padding:14px 28px;border-radius:999px;background:var(--pink);color:#fff;text-decoration:none;font-weight:800;margin:8px 10px 0 0;transition:transform .15s}
+.btn:hover{transform:scale(1.05)}.btn.alt{background:none;border:2px solid var(--lime);color:var(--lime)}
+.track{height:420vh;position:relative}
+.sticky{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:70px clamp(16px,5vw,64px) 20px;gap:10px;overflow:hidden}
+.copy{position:relative;min-height:320px}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s;pointer-events:none}
+.slide.on{opacity:1;transform:none;pointer-events:auto}
+h1{font-size:clamp(40px,7vw,88px);line-height:.98;margin:0 0 16px;letter-spacing:-.04em}
+h1 em{font-style:normal;color:var(--pink)}h1 u{text-decoration:none;color:var(--lime)}
+h2.s{font-size:clamp(30px,4.6vw,56px);line-height:1.05;margin:0 0 12px;letter-spacing:-.03em}
+.slide p{color:var(--mut);max-width:44ch;margin:0}
+#cv{width:100%;height:min(70vh,560px);display:block;cursor:grab;touch-action:pan-y}
+#cv:active{cursor:grabbing}
+.dots{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:8px}
+.dots span{width:9px;height:9px;border-radius:50%;background:#3a3542;transition:.3s}.dots span.on{background:var(--lime);width:26px;border-radius:9px}
+section.pad{padding:70px clamp(16px,5vw,64px)}
+h2.t{font-size:clamp(28px,4vw,46px);margin:0 0 24px;letter-spacing:-.03em}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{background:var(--card);border-radius:20px;padding:24px;border:1px solid #2b2756;transition:transform .2s}
-.card:hover{transform:translateY(-6px) rotate(-1deg)}
-.card h3{margin:0 0 6px}.card p{margin:0;color:var(--mut)}
-footer{padding:30px clamp(16px,5vw,64px);color:var(--mut);border-top:1px solid #2b2756}
-:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
-@media(max-width:800px){.hero{grid-template-columns:1fr}.stage{height:340px}}
-@media(prefers-reduced-motion:reduce){.tee,.float{animation:none}}
+.card{display:block;background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:26px;text-decoration:none;color:inherit;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-6px) rotate(-1deg);border-color:var(--pink)}
+.card h3{margin:0 0 6px;font-size:22px}.card p{margin:0;color:var(--mut)}
+.strip{background:var(--lime);color:#0B0B0B;overflow:hidden;white-space:nowrap;padding:14px 0;font-weight:900;font-size:22px}
+.strip div{display:inline-block;animation:mq 22s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+footer{padding:30px clamp(16px,5vw,64px);color:var(--mut);border-top:1px solid var(--bd)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+@media(max-width:800px){.sticky{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:start;padding-top:64px}.copy{min-height:250px;order:2}#cv{height:44vh}}
+@media(prefers-reduced-motion:reduce){.strip div{animation:none}.slide{transition:none}}
 </style></head><body>
-<nav><b>Printora</b><div><a href="shop.html">Shop</a><a href="bulk.html">Bulk orders</a><a href="#about">About</a></div></nav>
-<header class="hero">
-<div><h1>Wear your <span>idea</span>. We print it.</h1>
-<p>Custom t-shirts, hoodies, shirts and sweatshirts for students, teams, creators and brands. Send your design and get a quote on WhatsApp.</p>
-<a class="btn" href="shop.html">Shop now</a><a class="btn alt" href="bulk.html">Get a bulk quote</a></div>
-<div class="stage"><div class="float"><div class="tee"><div class="face f">PRINT</div><div class="face b">ORA</div></div></div></div>
-</header>
-<section><h2>What we print on</h2><div class="grid" id="cats"></div></section>
-<section id="about"><h2>About Printora</h2><p style="max-width:62ch;color:var(--mut)">Printora is a printing and branding company. We print on t-shirts, hoodies, shirts and every kind of cloth item, from one custom piece to hundreds for your college fest, startup or team.</p></section>
+<nav><b>Print<i>ora</i></b><div><a href="shop.html">Shop</a><a href="bulk.html">Bulk orders</a><a href="#about">About</a></div></nav>
+
+<div class="track" id="track"><div class="sticky">
+<div class="copy">
+<div class="slide on"><h1>Wear your <em>idea</em>.<br>We <u>print</u> it.</h1><p>Custom hoodies, t-shirts, polos and sweatshirts for students, teams and creators. Scroll to spin the hoodie.</p><div><a class="btn" href="shop.html">Shop now</a><a class="btn alt" href="bulk.html">Bulk quote</a></div></div>
+<div class="slide"><h2 class="s">Your design, <em style="color:var(--pink);font-style:normal">front and back.</em></h2><p>Logo on the chest, big art on the back, your name on the sleeve. Tell us where and we print it sharp.</p></div>
+<div class="slide"><h2 class="s">Made for <span style="color:var(--lime)">college fests</span> and teams.</h2><p>Order one piece or hundreds. Bulk orders get a quote on WhatsApp the same day.</p></div>
+<div class="slide"><h2 class="s">Order in <em style="color:var(--pink);font-style:normal">one chat.</em></h2><p>Pick your size, send your design on WhatsApp, and we confirm the price and delivery.</p><div><a class="btn" href="shop.html">Start your order</a></div></div>
+</div>
+<canvas id="cv" aria-label="3D hoodie that turns as you scroll"></canvas>
+<div class="dots" id="dots"><span class="on"></span><span></span><span></span><span></span></div>
+</div></div>
+
+<div class="strip"><div>HOODIES &nbsp;*&nbsp; T-SHIRTS &nbsp;*&nbsp; POLOS &nbsp;*&nbsp; SWEATSHIRTS &nbsp;*&nbsp; CUSTOM PRINTS &nbsp;*&nbsp; BULK ORDERS &nbsp;*&nbsp; HOODIES &nbsp;*&nbsp; T-SHIRTS &nbsp;*&nbsp; POLOS &nbsp;*&nbsp; SWEATSHIRTS &nbsp;*&nbsp; CUSTOM PRINTS &nbsp;*&nbsp; BULK ORDERS &nbsp;*&nbsp;</div></div>
+
+<section class="pad"><h2 class="t">What we print on</h2><div class="grid" id="cats"></div></section>
+<section class="pad" id="about"><h2 class="t">About Printora</h2><p style="max-width:62ch;color:var(--mut)">Printora is a printing and branding company. We print on hoodies, t-shirts, polo shirts, sweatshirts and every kind of cloth item, from one custom piece to hundreds for your college fest, startup or team.</p></section>
 <footer id="foot"></footer>
+
 <script>
-const cats=[['T-shirts','Soft cotton, sharp prints'],['Hoodies','Warm, bold, made to stand out'],['Sweatshirts','Everyday comfort with your brand'],['Shirts','Clean looks for teams and events']];
-document.getElementById('cats').innerHTML=cats.map(c=>`<a class="card" style="text-decoration:none;color:inherit" href="shop.html?cat=${encodeURIComponent(c[0])}"><h3>${c[0]}</h3><p>${c[1]}</p></a>`).join('');
-document.getElementById('foot').textContent='© '+new Date().getFullYear()+' '+CONFIG.storeName+'. Orders and quotes on WhatsApp.';
+const cats=[['Hoodies','Heavy, warm, built to stand out'],['T-shirts','Soft cotton, sharp prints'],['Sweatshirts','Everyday comfort with your brand'],['Shirts','Clean looks for teams and events']];
+document.getElementById('cats').innerHTML=cats.map(c=>`<a class="card" href="shop.html?cat=${encodeURIComponent(c[0])}"><h3>${c[0]}</h3><p>${c[1]}</p></a>`).join('');
+document.getElementById('foot').textContent='(c) '+new Date().getFullYear()+' '+CONFIG.storeName+'. Orders and quotes on WhatsApp.';
+
+/* ---------- 3D hoodie drawn on a canvas (no libraries) ---------- */
+const cv=document.getElementById('cv'),cx=cv.getContext('2d');
+let W,H,DPR=Math.min(devicePixelRatio||1,2);
+function size(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}
+size();addEventListener('resize',size);
+
+const PINK='#FF2DAB',LIME='#D4FF3F',BODY='#17151c',BODY2='#0f0e13';
+let target=0,ang=0,drag=false,lastX=0,dragAdd=0,slide=0;
+
+function scrollProgress(){const t=document.getElementById('track'),r=t.getBoundingClientRect();
+const max=t.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/max))}
+
+function setSlide(p){const n=Math.min(3,Math.floor(p*4));if(n!==slide){slide=n;
+document.querySelectorAll('.slide').forEach((s,i)=>s.classList.toggle('on',i===n));
+document.querySelectorAll('#dots span').forEach((s,i)=>s.classList.toggle('on',i===n))}}
+
+cv.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;cv.setPointerCapture(e.pointerId)});
+addEventListener('pointerup',()=>drag=false);
+cv.addEventListener('pointermove',e=>{if(drag){dragAdd+=(e.clientX-lastX)*.012;lastX=e.clientX}});
+
+/* body outline points (front view), x from centre, y down. Scaled by s */
+function hoodiePath(s){
+  cx.beginPath();
+  cx.moveTo(-0.34*s,-0.50*s);               // left neck
+  cx.lineTo(-0.62*s,-0.42*s);               // left shoulder
+  cx.lineTo(-1.00*s,0.30*s);                // left sleeve end outer
+  cx.lineTo(-0.80*s,0.38*s);                // left cuff
+  cx.lineTo(-0.58*s,-0.05*s);               // armpit
+  cx.lineTo(-0.58*s,0.62*s);                // left hem
+  cx.lineTo(0.58*s,0.62*s);                 // right hem
+  cx.lineTo(0.58*s,-0.05*s);                // armpit
+  cx.lineTo(0.80*s,0.38*s);                 // right cuff
+  cx.lineTo(1.00*s,0.30*s);                 // right sleeve outer
+  cx.lineTo(0.62*s,-0.42*s);                // right shoulder
+  cx.lineTo(0.34*s,-0.50*s);                // right neck
+  cx.closePath();
+}
+
+function drawHoodie(rot){
+  const s=Math.min(W,H)*0.58,c=Math.cos(rot),front=c>=0,sx=Math.abs(c)<0.04?0.04:c;
+  cx.save();cx.translate(W/2,H/2+s*0.08);
+  // floor shadow
+  cx.save();cx.scale(1,0.18);cx.beginPath();cx.arc(0,s*3.6,s*0.78*Math.abs(sx)+s*0.12,0,7);cx.fillStyle='rgba(255,45,171,.22)';cx.filter='blur(14px)';cx.fill();cx.restore();
+  cx.filter='none';
+  // horizontal squash simulates turning in 3D, plus a gentle sway
+  cx.scale(sx,1);
+  // glow
+  cx.shadowColor=front?'rgba(255,45,171,.55)':'rgba(212,255,63,.45)';cx.shadowBlur=40;
+  // body
+  hoodiePath(s);
+  const g=cx.createLinearGradient(-s,-s*.5,s,s*.6);g.addColorStop(0,front?'#25222c':'#1d1b23');g.addColorStop(1,BODY2);
+  cx.fillStyle=g;cx.fill();cx.shadowBlur=0;
+  cx.lineWidth=3;cx.strokeStyle=front?PINK:LIME;cx.stroke();
+  // ribbed cuffs and hem
+  cx.fillStyle=front?PINK:LIME;
+  cx.fillRect(-0.58*s,0.58*s,1.16*s,0.05*s);
+  cx.save();cx.translate(-0.90*s,0.34*s);cx.rotate(-0.38);cx.fillRect(-0.12*s,-0.025*s,0.24*s,0.05*s);cx.restore();
+  cx.save();cx.translate(0.90*s,0.34*s);cx.rotate(0.38);cx.fillRect(-0.12*s,-0.025*s,0.24*s,0.05*s);cx.restore();
+  // hood
+  cx.beginPath();
+  if(front){cx.moveTo(-0.38*s,-0.50*s);cx.quadraticCurveTo(0,-0.30*s,0.38*s,-0.50*s);cx.quadraticCurveTo(0.46*s,-0.92*s,0,-0.98*s);cx.quadraticCurveTo(-0.46*s,-0.92*s,-0.38*s,-0.50*s)}
+  else{cx.moveTo(-0.38*s,-0.50*s);cx.quadraticCurveTo(0,-0.42*s,0.38*s,-0.50*s);cx.quadraticCurveTo(0.46*s,-0.92*s,0,-0.98*s);cx.quadraticCurveTo(-0.46*s,-0.92*s,-0.38*s,-0.50*s)}
+  cx.closePath();cx.fillStyle='#1c1a22';cx.fill();cx.lineWidth=3;cx.strokeStyle=front?PINK:LIME;cx.stroke();
+  if(front){
+    // hood opening shadow
+    cx.beginPath();cx.moveTo(-0.30*s,-0.52*s);cx.quadraticCurveTo(0,-0.34*s,0.30*s,-0.52*s);cx.quadraticCurveTo(0.30*s,-0.74*s,0,-0.76*s);cx.quadraticCurveTo(-0.30*s,-0.74*s,-0.30*s,-0.52*s);cx.closePath();cx.fillStyle='#07060a';cx.fill();
+    // drawstrings
+    cx.strokeStyle=LIME;cx.lineWidth=4;cx.lineCap='round';
+    cx.beginPath();cx.moveTo(-0.12*s,-0.40*s);cx.lineTo(-0.14*s,-0.10*s);cx.moveTo(0.12*s,-0.40*s);cx.lineTo(0.14*s,-0.10*s);cx.stroke();
+    // pocket
+    cx.beginPath();cx.moveTo(-0.34*s,0.20*s);cx.lineTo(0.34*s,0.20*s);cx.lineTo(0.42*s,0.52*s);cx.lineTo(-0.42*s,0.52*s);cx.closePath();
+    cx.fillStyle='#121016';cx.fill();cx.lineWidth=2.5;cx.strokeStyle='#3b3646';cx.stroke();
+    // chest print
+    cx.font='900 '+Math.round(s*0.17)+'px system-ui,Arial';cx.textAlign='center';cx.fillStyle=PINK;cx.fillText('PRINT',0,-0.02*s);
+    cx.fillStyle=LIME;cx.fillText('ORA',0,0.13*s);
+  }else{
+    // big back print
+    cx.font='900 '+Math.round(s*0.2)+'px system-ui,Arial';cx.textAlign='center';
+    cx.fillStyle=LIME;cx.fillText('WEAR',0,-0.10*s);
+    cx.fillStyle=PINK;cx.fillText('YOUR',0,0.10*s);
+    cx.fillStyle='#fff';cx.fillText('IDEA',0,0.30*s);
+    cx.beginPath();cx.arc(0,-0.30*s,0.07*s,0,7);cx.fillStyle=PINK;cx.fill();
+  }
+  cx.restore();
+}
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function frame(t){
+  const p=scrollProgress();setSlide(p);
+  target=p*Math.PI*4+dragAdd;                 // two full turns across the scroll
+  ang+=(target-ang)*(reduce?1:0.09);          // smooth follow
+  cx.clearRect(0,0,W,H);
+  const bob=reduce?0:Math.sin(t/700)*6;
+  cx.save();cx.translate(0,bob);drawHoodie(ang);cx.restore();
+  requestAnimationFrame(frame)
+}
+requestAnimationFrame(frame);
 </script></body></html>
