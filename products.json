@@ -1,6 +1,51 @@
 [
-  {"id":"p1","name":"Custom Oversized Tee","category":"T-shirts","price":699,"image":"","stock":{"S":10,"M":15,"L":12,"XL":6}},
-  {"id":"p2","name":"Printed Pullover Hoodie","category":"Hoodies","price":1399,"image":"","stock":{"M":8,"L":8,"XL":4}},
-  {"id":"p3","name":"Branded Sweatshirt","category":"Sweatshirts","price":1099,"image":"","stock":{"S":5,"M":9,"L":7}},
-  {"id":"p4","name":"Team Polo Shirt","category":"Shirts","price":799,"image":"","stock":{"M":12,"L":10,"XL":5}}
+  {
+    "id": "p1",
+    "name": "Custom Oversized Tee",
+    "category": "T-shirts",
+    "price": 7346,
+    "image": "images/p1-1796164261141.jpg",
+    "stock": {
+      "S": 10,
+      "M": 15,
+      "L": 12,
+      "XL": 6
+    }
+  },
+  {
+    "id": "p2",
+    "name": "Printed Pullover Hoodie",
+    "category": "Hoodies",
+    "price": 1399,
+    "image": "",
+    "stock": {
+      "M": 8,
+      "L": 8,
+      "XL": 4
+    }
+  },
+  {
+    "id": "p3",
+    "name": "Branded Sweatshirt",
+    "category": "Sweatshirts",
+    "price": 1099,
+    "image": "",
+    "stock": {
+      "S": 5,
+      "M": 9,
+      "L": 7
+    }
+  },
+  {
+    "id": "p4",
+    "name": "Team Polo Shirt",
+    "category": "Shirts",
+    "price": 799,
+    "image": "",
+    "stock": {
+      "M": 12,
+      "L": 10,
+      "XL": 5
+    }
+  }
 ]
