@@ -1,5 +1,17 @@
 [
   {
+    "id": "p1796164485167",
+    "name": "New product",
+    "category": "",
+    "price": 0,
+    "image": "",
+    "stock": {
+      "S": 0,
+      "M": 0,
+      "L": 0
+    }
+  },
+  {
     "id": "p1",
     "name": "Custom Oversized Tee",
     "category": "T-shirts",
