@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin - Printora</title><meta name="robots" content="noindex"><script src="config.js"></script>
+<style>
+:root{--bg:#0d0b1f;--fg:#f6f4ff;--mut:#a9a4cc;--pink:#ff3d8b;--card:#181538;--bd:#2b2756}
+*{box-sizing:border-box}body{margin:0;padding:20px clamp(16px,4vw,48px);background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+input,button{font:inherit;color:inherit}input{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px;width:100%}
+button{background:var(--pink);color:#fff;border:0;border-radius:999px;padding:9px 18px;cursor:pointer;font-weight:700}button.g{background:none;border:1px solid var(--bd)}
+.bar{position:sticky;top:0;background:var(--bg);padding:10px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:2}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;display:grid;gap:8px}
+.im{aspect-ratio:4/3;background:var(--bd);overflow:hidden;border-radius:10px}.im img{width:100%;height:100%;object-fit:cover}
+.st{display:flex;gap:8px;flex-wrap:wrap}.st label{font-size:13px;width:64px}
+#msg{color:var(--mut)}#login{max-width:420px;display:grid;gap:10px}
+</style></head><body>
+<h1>Printora admin</h1>
+<div id="login"><p>Paste your GitHub token (fine-grained, Contents: read and write on this repo). It stays in this browser only.</p>
+<input id="tok" type="password" placeholder="github_pat_..."><button onclick="signin()">Sign in</button></div>
+<div id="app" hidden><div class="bar"><button onclick="addp()">Add product</button><button onclick="save()">Save changes</button><button class="g" onclick="out()">Sign out</button><span id="msg"></span></div><div id="list"></div></div>
+<script>
+const G=CONFIG.github,$=s=>document.querySelector(s),api=`https://api.github.com/repos/${G.owner}/${G.repo}/contents/`;
+let tok=localStorage.gh||'',P=[],sha='';
+const h=()=>({Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'});
+const b64=s=>btoa(unescape(encodeURIComponent(s))),unb=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,''))));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const msg=t=>$('#msg').textContent=t;
+async function load(){const r=await fetch(api+'products.json?ref='+G.branch+'&t='+Date.now(),{headers:h()});
+if(!r.ok){alert('Could not load products ('+r.status+'). Check the token, repo name and permissions.');return false}
+const j=await r.json();sha=j.sha;P=JSON.parse(unb(j.content));return true}
+async function signin(){tok=$('#tok').value.trim();if(await load()){localStorage.gh=tok;show()}}
+function show(){$('#login').hidden=true;$('#app').hidden=false;draw()}
+function out(){localStorage.removeItem('gh');location.reload()}
+function draw(){$('#list').innerHTML=P.map((p,i)=>`<div class="card"><div class="im">${p.image?`<img src="${esc(p.image)}" alt="">`:''}</div>
+<input value="${esc(p.name)}" onchange="P[${i}].name=this.value" placeholder="Name">
+<input value="${esc(p.category||'')}" onchange="P[${i}].category=this.value" placeholder="Category">
+<input type="number" value="${p.price}" onchange="P[${i}].price=+this.value" placeholder="Price">
+<input value="${esc(Object.keys(p.stock).join(','))}" onchange="sizes(${i},this.value)" placeholder="Sizes, e.g. S,M,L">
+<div class="st">${Object.entries(p.stock).map(([s,n])=>`<label>${esc(s)}<input type="number" min="0" value="${n}" onchange="P[${i}].stock['${esc(s)}']=+this.value"></label>`).join('')}</div>
+<input type="file" accept="image/*" onchange="up(${i},this.files[0])"><button class="g" onclick="del(${i})">Delete</button></div>`).join('')}
+function sizes(i,v){const o=P[i].stock,n={};v.split(',').map(s=>s.trim()).filter(Boolean).forEach(s=>n[s]=o[s]||0);P[i].stock=n;draw()}
+function addp(){P.unshift({id:'p'+Date.now(),name:'New product',category:'',price:0,image:'',stock:{S:0,M:0,L:0}});draw()}
+function del(i){if(confirm('Delete '+P[i].name+'?')){P.splice(i,1);draw()}}
+function up(i,f){if(!f)return;msg('Uploading image...');const im=new Image();im.onload=async()=>{
+const k=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;
+c.getContext('2d').drawImage(im,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',.82).split(',')[1],path='images/'+P[i].id+'-'+Date.now()+'.jpg';
+const r=await fetch(api+path,{method:'PUT',headers:h(),body:JSON.stringify({message:'Add image',content:d,branch:G.branch})});
+if(r.ok){P[i].image=path;draw();msg('Image uploaded. Click Save changes.')}else msg('Image upload failed ('+r.status+')')};im.src=URL.createObjectURL(f)}
+async function save(){msg('Saving...');const r=await fetch(api+'products.json',{method:'PUT',headers:h(),body:JSON.stringify({message:'Update products',content:b64(JSON.stringify(P,null,2)),sha,branch:G.branch})});
+if(r.ok){sha=(await r.json()).content.sha;msg('Saved. Live in about a minute.')}else msg('Save failed ('+r.status+'). Reload and try again.')}
+if(tok)load().then(ok=>ok&&show());
+</script></body></html>
