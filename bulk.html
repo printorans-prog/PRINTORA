@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bulk orders - Printora</title><script src="config.js"></script>
+<style>
+:root{--bg:#0d0b1f;--fg:#f6f4ff;--mut:#a9a4cc;--pink:#ff3d8b;--yel:#ffd23f;--card:#181538;--bd:#2b2756}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,Segoe UI,Roboto,sans-serif}
+nav{padding:18px clamp(16px,5vw,64px);display:flex;justify-content:space-between}nav a{color:var(--fg);text-decoration:none}nav b{font-size:26px}
+main{max-width:560px;margin:0 auto;padding:10px 20px 60px}h1{font-size:clamp(30px,5vw,44px);margin:0 0 6px}
+form{display:grid;gap:12px}label{color:var(--mut);font-size:14px}
+input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px;width:100%}
+button{background:var(--pink);color:#fff;border:0;border-radius:999px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+</style></head><body>
+<nav><b>Printora</b><a href="index.html">Home</a></nav>
+<main><h1>Bulk orders</h1><p style="color:var(--mut)">For college fests, teams, startups and events. Tell us what you need and we will quote on WhatsApp.</p>
+<form onsubmit="send(event)">
+<label>Your name<input id="n" required></label>
+<label>Phone<input id="p" type="tel" required></label>
+<label>Item<select id="i"><option>T-shirts</option><option>Hoodies</option><option>Sweatshirts</option><option>Shirts</option><option>Other cloth items</option></select></label>
+<label>Quantity<input id="q" type="number" min="10" value="25" required></label>
+<label>Details (colours, print placement, deadline)<textarea id="d" rows="4"></textarea></label>
+<button>Get a quote on WhatsApp</button></form></main>
+<script>
+function send(e){e.preventDefault();const g=id=>document.getElementById(id).value.trim();
+const m=`Bulk order enquiry - ${CONFIG.storeName}\n\nName: ${g('n')}\nPhone: ${g('p')}\nItem: ${g('i')}\nQuantity: ${g('q')}\nDetails: ${g('d')||'To be shared in chat'}`;
+window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(m)}`,'_blank')}
+</script></body></html>
