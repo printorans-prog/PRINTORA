@@ -1,162 +1,130 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Printora - Wear your idea</title>
+<title>Printora.NS - Custom hoodies and t-shirts</title>
 <script src="config.js"></script>
 <style>
-:root{--bg:#0B0B0B;--fg:#f7f5ff;--mut:#b8b3c9;--pink:#FF2DAB;--lime:#D4FF3F;--card:#16141a;--bd:#2a2630}
+:root{--bg:#04060d;--fg:#f4f6ff;--mut:#aab2c8;--lime:#D4FF3F;--blue:#1b4dff;--card:#0b1020;--bd:#1b2440}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,Segoe UI,Roboto,sans-serif;overflow-x:hidden}
-nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,5vw,64px);background:rgba(11,11,11,.7);backdrop-filter:blur(10px)}
-nav b{font-size:26px;letter-spacing:-.03em}nav b i{color:var(--pink);font-style:normal}
-nav a{color:var(--fg);text-decoration:none;margin-left:20px;font-weight:600}nav a:hover{color:var(--lime)}
-.btn{display:inline-block;padding:14px 28px;border-radius:999px;background:var(--pink);color:#fff;text-decoration:none;font-weight:800;margin:8px 10px 0 0;transition:transform .15s}
-.btn:hover{transform:scale(1.05)}.btn.alt{background:none;border:2px solid var(--lime);color:var(--lime)}
-.track{height:420vh;position:relative}
-.sticky{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:70px clamp(16px,5vw,64px) 20px;gap:10px;overflow:hidden}
-.copy{position:relative;min-height:320px}
-.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s;pointer-events:none}
-.slide.on{opacity:1;transform:none;pointer-events:auto}
-h1{font-size:clamp(40px,7vw,88px);line-height:.98;margin:0 0 16px;letter-spacing:-.04em}
-h1 em{font-style:normal;color:var(--pink)}h1 u{text-decoration:none;color:var(--lime)}
-h2.s{font-size:clamp(30px,4.6vw,56px);line-height:1.05;margin:0 0 12px;letter-spacing:-.03em}
-.slide p{color:var(--mut);max-width:44ch;margin:0}
-#cv{width:100%;height:min(70vh,560px);display:block;cursor:grab;touch-action:pan-y}
-#cv:active{cursor:grabbing}
-.dots{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:8px}
-.dots span{width:9px;height:9px;border-radius:50%;background:#3a3542;transition:.3s}.dots span.on{background:var(--lime);width:26px;border-radius:9px}
-section.pad{padding:70px clamp(16px,5vw,64px)}
-h2.t{font-size:clamp(28px,4vw,46px);margin:0 0 24px;letter-spacing:-.03em}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{display:block;background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:26px;text-decoration:none;color:inherit;transition:transform .2s,border-color .2s}
-.card:hover{transform:translateY(-6px) rotate(-1deg);border-color:var(--pink)}
-.card h3{margin:0 0 6px;font-size:22px}.card p{margin:0;color:var(--mut)}
-.strip{background:var(--lime);color:#0B0B0B;overflow:hidden;white-space:nowrap;padding:14px 0;font-weight:900;font-size:22px}
-.strip div{display:inline-block;animation:mq 22s linear infinite}
-@keyframes mq{to{transform:translateX(-50%)}}
-footer{padding:30px clamp(16px,5vw,64px);color:var(--mut);border-top:1px solid var(--bd)}
-:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
-@media(max-width:800px){.sticky{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:start;padding-top:64px}.copy{min-height:250px;order:2}#cv{height:44vh}}
-@media(prefers-reduced-motion:reduce){.strip div{animation:none}.slide{transition:none}}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#0b1e66 0%,transparent 60%),var(--bg);color:var(--fg);font:16px/1.55 system-ui,Segoe UI,Roboto,sans-serif}
+a{color:inherit;text-decoration:none}
+nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:22px;padding:14px clamp(16px,4vw,56px);background:rgba(4,6,13,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
+.logo{font-weight:900;font-size:24px;letter-spacing:-.02em}.logo b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--lime);color:#000;margin-right:8px}
+nav .links{display:flex;gap:22px;margin-left:12px;flex:1}nav .links a{font-weight:600;color:var(--mut)}nav .links a.on,nav .links a:hover{color:var(--lime)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:999px;font-weight:800;border:2px solid var(--lime);color:var(--lime);background:none;cursor:pointer;font:inherit;font-weight:800}
+.pill.fill{background:var(--lime);color:#000}.pill:hover{transform:scale(1.04)}
+.cartbtn{position:relative;background:none;border:0;color:var(--fg);font-size:22px;cursor:pointer}.cartbtn span{position:absolute;top:-6px;right:-10px;background:var(--lime);color:#000;border-radius:999px;font-size:12px;font-weight:800;padding:0 6px}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:20px;align-items:center;padding:40px clamp(16px,4vw,56px) 30px}
+.tag{color:var(--mut);font-size:13px;font-weight:700;letter-spacing:.12em}
+h1{font-size:clamp(36px,6vw,72px);line-height:1.02;margin:14px 0;letter-spacing:-.03em}
+h1 em{display:block;color:var(--lime);font-style:italic}
+.bar{width:90px;height:4px;background:var(--lime);margin:0 0 16px}
+.hero p{color:var(--mut);max-width:46ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+.perks{display:flex;gap:22px;flex-wrap:wrap;color:var(--mut);font-size:14px}.perks div{border-right:1px solid var(--bd);padding-right:22px}.perks div:last-child{border:0}
+.perks b{display:block;color:var(--fg)}
+.heroimg{position:relative;display:grid;place-items:center}
+.heroimg img{width:min(100%,520px);border-radius:24px;display:block}
+.heroimg .chip{position:absolute;right:0;top:40%;background:rgba(4,6,13,.8);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;font-weight:800;font-size:13px;line-height:1.5}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:10px clamp(16px,4vw,56px) 10px}
+.cat{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,#0b1636,#070b18);border:1px solid var(--bd);border-radius:18px;padding:22px 26px;min-height:110px}
+.cat h3{margin:0;font-size:24px;font-style:italic}.cat p{margin:2px 0 8px;color:var(--mut)}
+.cat .go{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--lime);color:var(--lime)}
+.cat:hover{border-color:var(--lime)}
+.row{padding:30px clamp(16px,4vw,56px) 10px}
+.rh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.rh h2{margin:0;font-size:clamp(22px,3vw,30px);font-style:italic}.rh h2 i{color:var(--lime)}
+.rh a{color:var(--lime);font-weight:700}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.pc{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:10px;transition:.2s}.pc:hover{border-color:var(--lime);transform:translateY(-4px)}
+.pi{aspect-ratio:3/4;border-radius:12px;background:linear-gradient(135deg,#0e1a40,#0a1024);position:relative;overflow:hidden}
+.pi img{width:100%;height:100%;object-fit:cover}
+.sold{position:absolute;left:8px;bottom:8px;background:var(--lime);color:#000;border-radius:999px;font-size:12px;font-weight:800;padding:2px 10px}
+.pc h3{margin:10px 0 0;font-size:16px}.pc .m{margin:0;color:var(--mut);font-size:13px}.pc b{color:var(--lime)}
+.pc .r{display:flex;gap:6px;margin-top:8px}.pc select{flex:1;min-width:0;background:#060a18;color:var(--fg);border:1px solid var(--bd);border-radius:8px;padding:8px}
+.pc button{background:var(--lime);color:#000;border:0;border-radius:8px;font-weight:800;padding:8px 12px;cursor:pointer}.pc button:disabled{opacity:.35;cursor:not-allowed}
+.bulk{margin:30px clamp(16px,4vw,56px);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:30px;border-radius:20px;border:1px solid var(--bd);background:linear-gradient(110deg,#0a1a5c,#04060d 70%)}
+.bulk h2{margin:0;font-size:clamp(24px,3.4vw,38px);font-style:italic}.bulk h2 i{color:var(--lime)}.bulk p{margin:4px 0 0;color:var(--mut)}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;padding:20px clamp(16px,4vw,56px) 40px;text-align:center}
+.trust div{border-right:1px solid var(--bd);padding:6px}.trust div:last-child{border:0}.trust b{display:block}.trust span{color:var(--mut);font-size:14px}
+footer{padding:26px clamp(16px,4vw,56px);color:var(--mut);border-top:1px solid var(--bd)}
+#drawer{position:fixed;inset:0 0 0 auto;width:min(420px,100%);background:#070b18;border-left:1px solid var(--bd);padding:20px;transform:translateX(100%);transition:transform .25s;overflow:auto;z-index:20}#drawer.o{transform:none}
+#drawer label{display:block;margin-top:10px;font-size:14px;color:var(--mut)}
+#drawer input,#drawer textarea{width:100%;background:#0b1020;color:var(--fg);border:1px solid var(--bd);border-radius:8px;padding:9px;font:inherit}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.cats{grid-template-columns:1fr}nav .links{display:none}nav{justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<nav><b>Print<i>ora</i></b><div><a href="shop.html">Shop</a><a href="bulk.html">Bulk orders</a><a href="#about">About</a></div></nav>
+<nav><a class="logo" href="index.html"><b>P</b>PRINTORA.NS</a>
+<div class="links"><a class="on" href="index.html">Home</a><a href="shop.html">Shop</a><a href="bulk.html">Bulk Orders</a></div>
+<button class="cartbtn" onclick="tog()" aria-label="Open cart">&#128717;<span id="c">0</span></button>
+<a class="pill fill" id="wa1" href="#" target="_blank">Order on WhatsApp</a></nav>
 
-<div class="track" id="track"><div class="sticky">
-<div class="copy">
-<div class="slide on"><h1>Wear your <em>idea</em>.<br>We <u>print</u> it.</h1><p>Custom hoodies, t-shirts, polos and sweatshirts for students, teams and creators. Scroll to spin the hoodie.</p><div><a class="btn" href="shop.html">Shop now</a><a class="btn alt" href="bulk.html">Bulk quote</a></div></div>
-<div class="slide"><h2 class="s">Your design, <em style="color:var(--pink);font-style:normal">front and back.</em></h2><p>Logo on the chest, big art on the back, your name on the sleeve. Tell us where and we print it sharp.</p></div>
-<div class="slide"><h2 class="s">Made for <span style="color:var(--lime)">college fests</span> and teams.</h2><p>Order one piece or hundreds. Bulk orders get a quote on WhatsApp the same day.</p></div>
-<div class="slide"><h2 class="s">Order in <em style="color:var(--pink);font-style:normal">one chat.</em></h2><p>Pick your size, send your design on WhatsApp, and we confirm the price and delivery.</p><div><a class="btn" href="shop.html">Start your order</a></div></div>
-</div>
-<canvas id="cv" aria-label="3D hoodie that turns as you scroll"></canvas>
-<div class="dots" id="dots"><span class="on"></span><span></span><span></span><span></span></div>
-</div></div>
+<header class="hero">
+<div><div class="tag">CUSTOM APPAREL &nbsp;&bull;&nbsp; TEAM GEAR &nbsp;&bull;&nbsp; EVENTS &amp; BRANDS</div>
+<h1>Custom Apparel <em>Your Style, Your Identity</em></h1><div class="bar"></div>
+<p>Premium hoodies, t-shirts and merchandise with custom designs, bulk orders and brand solutions for every occasion.</p>
+<div class="cta"><a class="pill fill" href="shop.html">Shop Now</a><a class="pill" id="wa2" href="#" target="_blank">Order on WhatsApp</a></div>
+<div class="perks"><div><b>Premium</b>Quality</div><div><b>Custom</b>Designs</div><div><b>Fast</b>Delivery</div><div><b>Bulk</b>Orders</div></div></div>
+<div class="heroimg"><img src="images/hero.png.jpg" alt="Black hoodie with lime P logo"><div class="chip">HOODIES<br>T-SHIRTS<br>&amp; MORE</div></div>
+</header>
 
-<div class="strip"><div>HOODIES &nbsp;*&nbsp; T-SHIRTS &nbsp;*&nbsp; POLOS &nbsp;*&nbsp; SWEATSHIRTS &nbsp;*&nbsp; CUSTOM PRINTS &nbsp;*&nbsp; BULK ORDERS &nbsp;*&nbsp; HOODIES &nbsp;*&nbsp; T-SHIRTS &nbsp;*&nbsp; POLOS &nbsp;*&nbsp; SWEATSHIRTS &nbsp;*&nbsp; CUSTOM PRINTS &nbsp;*&nbsp; BULK ORDERS &nbsp;*&nbsp;</div></div>
+<section class="cats">
+<a class="cat" href="shop.html?cat=Hoodies"><div><h3>Hoodies</h3><p>Premium Comfort</p><span class="go">&rarr;</span></div></a>
+<a class="cat" href="shop.html?cat=T-shirts"><div><h3>T-Shirts</h3><p>Everyday Essential</p><span class="go">&rarr;</span></div></a>
+</section>
 
-<section class="pad"><h2 class="t">What we print on</h2><div class="grid" id="cats"></div></section>
-<section class="pad" id="about"><h2 class="t">About Printora</h2><p style="max-width:62ch;color:var(--mut)">Printora is a printing and branding company. We print on hoodies, t-shirts, polo shirts, sweatshirts and every kind of cloth item, from one custom piece to hundreds for your college fest, startup or team.</p></section>
+<section class="row" id="rowH"><div class="rh"><h2><i>Trending</i> Hoodies</h2><a href="shop.html?cat=Hoodies">View All &rarr;</a></div><div class="pg" id="gH"></div></section>
+<section class="row" id="rowT"><div class="rh"><h2><i>Trending</i> T-Shirts</h2><a href="shop.html?cat=T-shirts">View All &rarr;</a></div><div class="pg" id="gT"></div></section>
+<section class="row" id="rowO" hidden><div class="rh"><h2><i>More</i> Products</h2><a href="shop.html">View All &rarr;</a></div><div class="pg" id="gO"></div></section>
+
+<section class="bulk"><div><h2><i>Bulk</i> &amp; Custom Orders?</h2><p>Apparel and merchandise for events, teams, organizations and brands.</p></div><a class="pill fill" href="bulk.html">Get a Quote</a></section>
+
+<section class="trust"><div><b>Premium Fabrics</b><span>Comfort &amp; durability</span></div><div><b>Fully Customizable</b><span>Your design, our print</span></div><div><b>Delivery Across India</b><span>Reliable &amp; on time</span></div><div><b>Trusted by Teams</b><span>Events &amp; brands</span></div></section>
 <footer id="foot"></footer>
 
+<aside id="drawer" aria-label="Cart">
+<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Your cart</h3><button class="pill" onclick="tog()">Close</button></div>
+<div id="items"></div><p><b>Total: <span id="t"></span></b></p>
+<label>Name<input id="nm"></label><label>Phone<input id="ph" type="tel"></label>
+<label>Print details (text, colours, placement)<textarea id="nt" rows="2"></textarea></label>
+<label>Street / house no.<input id="st"></label>
+<div class="two"><label>District<input id="di"></label><label>State<input id="sa"></label></div>
+<label>Pin code<input id="pc" inputmode="numeric" maxlength="6"></label>
+<p style="color:var(--mut);font-size:14px">After WhatsApp opens, send your design file in the same chat.</p>
+<p><button id="go" class="pill fill" onclick="order()" style="width:100%;justify-content:center">Send order on WhatsApp</button></p></aside>
+
 <script>
-const cats=[['Hoodies','Heavy, warm, built to stand out'],['T-shirts','Soft cotton, sharp prints'],['Sweatshirts','Everyday comfort with your brand'],['Shirts','Clean looks for teams and events']];
-document.getElementById('cats').innerHTML=cats.map(c=>`<a class="card" href="shop.html?cat=${encodeURIComponent(c[0])}"><h3>${c[0]}</h3><p>${c[1]}</p></a>`).join('');
-document.getElementById('foot').textContent='(c) '+new Date().getFullYear()+' '+CONFIG.storeName+'. Orders and quotes on WhatsApp.';
-
-/* ---------- 3D hoodie drawn on a canvas (no libraries) ---------- */
-const cv=document.getElementById('cv'),cx=cv.getContext('2d');
-let W,H,DPR=Math.min(devicePixelRatio||1,2);
-function size(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}
-size();addEventListener('resize',size);
-
-const PINK='#FF2DAB',LIME='#D4FF3F',BODY='#17151c',BODY2='#0f0e13';
-let target=0,ang=0,drag=false,lastX=0,dragAdd=0,slide=0;
-
-function scrollProgress(){const t=document.getElementById('track'),r=t.getBoundingClientRect();
-const max=t.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/max))}
-
-function setSlide(p){const n=Math.min(3,Math.floor(p*4));if(n!==slide){slide=n;
-document.querySelectorAll('.slide').forEach((s,i)=>s.classList.toggle('on',i===n));
-document.querySelectorAll('#dots span').forEach((s,i)=>s.classList.toggle('on',i===n))}}
-
-cv.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;cv.setPointerCapture(e.pointerId)});
-addEventListener('pointerup',()=>drag=false);
-cv.addEventListener('pointermove',e=>{if(drag){dragAdd+=(e.clientX-lastX)*.012;lastX=e.clientX}});
-
-/* body outline points (front view), x from centre, y down. Scaled by s */
-function hoodiePath(s){
-  cx.beginPath();
-  cx.moveTo(-0.34*s,-0.50*s);               // left neck
-  cx.lineTo(-0.62*s,-0.42*s);               // left shoulder
-  cx.lineTo(-1.00*s,0.30*s);                // left sleeve end outer
-  cx.lineTo(-0.80*s,0.38*s);                // left cuff
-  cx.lineTo(-0.58*s,-0.05*s);               // armpit
-  cx.lineTo(-0.58*s,0.62*s);                // left hem
-  cx.lineTo(0.58*s,0.62*s);                 // right hem
-  cx.lineTo(0.58*s,-0.05*s);                // armpit
-  cx.lineTo(0.80*s,0.38*s);                 // right cuff
-  cx.lineTo(1.00*s,0.30*s);                 // right sleeve outer
-  cx.lineTo(0.62*s,-0.42*s);                // right shoulder
-  cx.lineTo(0.34*s,-0.50*s);                // right neck
-  cx.closePath();
-}
-
-function drawHoodie(rot){
-  const s=Math.min(W,H)*0.58,c=Math.cos(rot),front=c>=0,sx=Math.abs(c)<0.04?0.04:c;
-  cx.save();cx.translate(W/2,H/2+s*0.08);
-  // floor shadow
-  cx.save();cx.scale(1,0.18);cx.beginPath();cx.arc(0,s*3.6,s*0.78*Math.abs(sx)+s*0.12,0,7);cx.fillStyle='rgba(255,45,171,.22)';cx.filter='blur(14px)';cx.fill();cx.restore();
-  cx.filter='none';
-  // horizontal squash simulates turning in 3D, plus a gentle sway
-  cx.scale(sx,1);
-  // glow
-  cx.shadowColor=front?'rgba(255,45,171,.55)':'rgba(212,255,63,.45)';cx.shadowBlur=40;
-  // body
-  hoodiePath(s);
-  const g=cx.createLinearGradient(-s,-s*.5,s,s*.6);g.addColorStop(0,front?'#25222c':'#1d1b23');g.addColorStop(1,BODY2);
-  cx.fillStyle=g;cx.fill();cx.shadowBlur=0;
-  cx.lineWidth=3;cx.strokeStyle=front?PINK:LIME;cx.stroke();
-  // ribbed cuffs and hem
-  cx.fillStyle=front?PINK:LIME;
-  cx.fillRect(-0.58*s,0.58*s,1.16*s,0.05*s);
-  cx.save();cx.translate(-0.90*s,0.34*s);cx.rotate(-0.38);cx.fillRect(-0.12*s,-0.025*s,0.24*s,0.05*s);cx.restore();
-  cx.save();cx.translate(0.90*s,0.34*s);cx.rotate(0.38);cx.fillRect(-0.12*s,-0.025*s,0.24*s,0.05*s);cx.restore();
-  // hood
-  cx.beginPath();
-  if(front){cx.moveTo(-0.38*s,-0.50*s);cx.quadraticCurveTo(0,-0.30*s,0.38*s,-0.50*s);cx.quadraticCurveTo(0.46*s,-0.92*s,0,-0.98*s);cx.quadraticCurveTo(-0.46*s,-0.92*s,-0.38*s,-0.50*s)}
-  else{cx.moveTo(-0.38*s,-0.50*s);cx.quadraticCurveTo(0,-0.42*s,0.38*s,-0.50*s);cx.quadraticCurveTo(0.46*s,-0.92*s,0,-0.98*s);cx.quadraticCurveTo(-0.46*s,-0.92*s,-0.38*s,-0.50*s)}
-  cx.closePath();cx.fillStyle='#1c1a22';cx.fill();cx.lineWidth=3;cx.strokeStyle=front?PINK:LIME;cx.stroke();
-  if(front){
-    // hood opening shadow
-    cx.beginPath();cx.moveTo(-0.30*s,-0.52*s);cx.quadraticCurveTo(0,-0.34*s,0.30*s,-0.52*s);cx.quadraticCurveTo(0.30*s,-0.74*s,0,-0.76*s);cx.quadraticCurveTo(-0.30*s,-0.74*s,-0.30*s,-0.52*s);cx.closePath();cx.fillStyle='#07060a';cx.fill();
-    // drawstrings
-    cx.strokeStyle=LIME;cx.lineWidth=4;cx.lineCap='round';
-    cx.beginPath();cx.moveTo(-0.12*s,-0.40*s);cx.lineTo(-0.14*s,-0.10*s);cx.moveTo(0.12*s,-0.40*s);cx.lineTo(0.14*s,-0.10*s);cx.stroke();
-    // pocket
-    cx.beginPath();cx.moveTo(-0.34*s,0.20*s);cx.lineTo(0.34*s,0.20*s);cx.lineTo(0.42*s,0.52*s);cx.lineTo(-0.42*s,0.52*s);cx.closePath();
-    cx.fillStyle='#121016';cx.fill();cx.lineWidth=2.5;cx.strokeStyle='#3b3646';cx.stroke();
-    // chest print
-    cx.font='900 '+Math.round(s*0.17)+'px system-ui,Arial';cx.textAlign='center';cx.fillStyle=PINK;cx.fillText('PRINT',0,-0.02*s);
-    cx.fillStyle=LIME;cx.fillText('ORA',0,0.13*s);
-  }else{
-    // big back print
-    cx.font='900 '+Math.round(s*0.2)+'px system-ui,Arial';cx.textAlign='center';
-    cx.fillStyle=LIME;cx.fillText('WEAR',0,-0.10*s);
-    cx.fillStyle=PINK;cx.fillText('YOUR',0,0.10*s);
-    cx.fillStyle='#fff';cx.fillText('IDEA',0,0.30*s);
-    cx.beginPath();cx.arc(0,-0.30*s,0.07*s,0,7);cx.fillStyle=PINK;cx.fill();
-  }
-  cx.restore();
-}
-
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function frame(t){
-  const p=scrollProgress();setSlide(p);
-  target=p*Math.PI*4+dragAdd;                 // two full turns across the scroll
-  ang+=(target-ang)*(reduce?1:0.09);          // smooth follow
-  cx.clearRect(0,0,W,H);
-  const bob=reduce?0:Math.sin(t/700)*6;
-  cx.save();cx.translate(0,bob);drawHoodie(ang);cx.restore();
-  requestAnimationFrame(frame)
-}
-requestAnimationFrame(frame);
+const C=CONFIG,$=s=>document.querySelector(s);let P=[],cart=[];
+try{cart=JSON.parse(localStorage.cart||'[]')}catch(e){}
+const money=n=>C.currency+Number(n).toLocaleString('en-IN');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hello=encodeURIComponent('Hi, I want to order from '+C.storeName);
+['wa1','wa2'].forEach(i=>$('#'+i).href='https://wa.me/'+C.whatsapp+'?text='+hello);
+$('#foot').textContent='(c) '+new Date().getFullYear()+' '+C.storeName+'. Orders and quotes on WhatsApp.';
+function card(p){const e=Object.entries(p.stock||{}),tot=e.reduce((a,[,n])=>a+n,0);
+return `<article class="pc"><div class="pi">${p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">`:''}${tot?'':'<span class="sold">Sold out</span>'}</div>
+<h3>${esc(p.name)}</h3><p class="m">${esc(p.category||'')}</p><b>${money(p.price)}</b>
+<div class="r"><select id="s${p.id}" aria-label="Size">${e.map(([s,n])=>`<option value="${esc(s)}" ${n?'':'disabled'}>${esc(s)}${n?'':' (out)'}</option>`).join('')}</select><button ${tot?'':'disabled'} onclick="add('${p.id}')">Add</button></div></article>`}
+function fill(id,row,list,n){const el=$('#'+id);el.innerHTML=list.slice(0,n).map(card).join('');if(row)$('#'+row).hidden=!list.length}
+function has(p,w){return (p.category||'').toLowerCase().includes(w)}
+async function load(){try{P=await (await fetch('products.json?'+Date.now())).json()}catch(e){P=[]}
+const H=P.filter(p=>has(p,'hood')),T=P.filter(p=>has(p,'shirt')&&!has(p,'sweat')),O=P.filter(p=>!H.includes(p)&&!T.includes(p));
+fill('gH','rowH',H,8);fill('gT','rowT',T,8);fill('gO','rowO',O,8);rc()}
+function add(id){const p=P.find(x=>x.id==id),s=$('#s'+id).value,i=cart.find(x=>x.id==id&&x.s==s),max=p.stock[s]||0;
+if(i){if(i.q<max)i.q++}else cart.push({id,s,q:1});rc();$('#drawer').classList.add('o')}
+function rc(){cart=cart.filter(i=>P.find(p=>p.id==i.id));localStorage.cart=JSON.stringify(cart);
+$('#c').textContent=cart.reduce((a,i)=>a+i.q,0);let t=0;
+$('#items').innerHTML=cart.length?cart.map((i,k)=>{const p=P.find(x=>x.id==i.id);t+=p.price*i.q;
+return `<div class="li"><span>${esc(p.name)} (${esc(i.s)}) x ${i.q}</span><span>${money(p.price*i.q)} <button class="pill" style="padding:2px 10px" onclick="rm(${k})" aria-label="Remove">x</button></span></div>`}).join(''):'<p style="color:var(--mut)">Your cart is empty. Pick a size and tap Add.</p>';
+$('#t').textContent=money(t);$('#go').disabled=!cart.length}
+function rm(k){cart.splice(k,1);rc()}function tog(){$('#drawer').classList.toggle('o')}
+function order(){const g=id=>$('#'+id).value.trim();
+if(!g('nm')||!g('ph')||!g('st')||!g('di')||!g('sa')||!g('pc'))return alert('Please fill in your name, phone, street, district, state and pin code.');
+if(!/^\d{6}$/.test(g('pc')))return alert('Pin code must be 6 digits.');
+let t=0,l=cart.map((i,k)=>{const p=P.find(x=>x.id==i.id);t+=p.price*i.q;return `${k+1}. ${p.name} (${i.s}) x${i.q} - ${money(p.price*i.q)}`});
+const m=`New order from ${C.storeName}\n\n${l.join('\n')}\n\nEstimated total: ${money(t)}\n\nPrint details: ${g('nt')||'To be shared in chat'}\n\nName: ${g('nm')}\nPhone: ${g('ph')}\nStreet: ${g('st')}\nDistrict: ${g('di')}\nState: ${g('sa')}\nPin code: ${g('pc')}`;
+window.open(`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(m)}`,'_blank')}
+load();
 </script></body></html>
