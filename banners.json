@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "image": "images/banner-1796335361359794.jpg",
+    "title": "New offer",
+    "sub": "",
+    "btn": "Shop now",
+    "link": "shop.html"
+  }
+]
