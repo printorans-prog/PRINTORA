@@ -10,7 +10,9 @@
       "L": 0
     },
     "images": [],
-    "colors": []
+    "colors": [],
+    "code": "",
+    "description": ""
   },
   {
     "id": "p1",
@@ -28,7 +30,11 @@
       "images/p1-1796275452451966.jpg",
       "images/p1-1796275459983665.jpg"
     ],
-    "colors": []
+    "colors": [
+      "fgsdzfg"
+    ],
+    "code": "frgedfg",
+    "description": "sdgs"
   },
   {
     "id": "p2",
@@ -41,7 +47,9 @@
       "XL": 4
     },
     "images": [],
-    "colors": []
+    "colors": [],
+    "code": "",
+    "description": ""
   },
   {
     "id": "p3",
@@ -54,7 +62,9 @@
       "L": 7
     },
     "images": [],
-    "colors": []
+    "colors": [],
+    "code": "",
+    "description": ""
   },
   {
     "id": "p4",
@@ -67,6 +77,8 @@
       "XL": 5
     },
     "images": [],
-    "colors": []
+    "colors": [],
+    "code": "",
+    "description": ""
   }
 ]
