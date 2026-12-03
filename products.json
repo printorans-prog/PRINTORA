@@ -4,60 +4,69 @@
     "name": "New product",
     "category": "",
     "price": 0,
-    "image": "",
     "stock": {
       "S": 0,
       "M": 0,
       "L": 0
-    }
+    },
+    "images": [],
+    "colors": []
   },
   {
     "id": "p1",
     "name": "Custom Oversized Tee",
     "category": "T-shirts",
     "price": 678,
-    "image": "images/p1-1796164456593.jpg",
     "stock": {
       "S": 10,
       "M": 15,
       "L": 12,
       "XL": 6
-    }
+    },
+    "images": [
+      "images/p1-1796164456593.jpg",
+      "images/p1-1796275452451966.jpg",
+      "images/p1-1796275459983665.jpg"
+    ],
+    "colors": []
   },
   {
     "id": "p2",
     "name": "Printed Pullover Hoodie",
     "category": "Hoodies",
     "price": 1399,
-    "image": "",
     "stock": {
       "M": 8,
       "L": 8,
       "XL": 4
-    }
+    },
+    "images": [],
+    "colors": []
   },
   {
     "id": "p3",
     "name": "Branded Sweatshirt",
     "category": "Sweatshirts",
     "price": 1099,
-    "image": "",
     "stock": {
       "S": 5,
       "M": 9,
       "L": 7
-    }
+    },
+    "images": [],
+    "colors": []
   },
   {
     "id": "p4",
     "name": "Team Polo Shirt",
     "category": "Shirts",
     "price": 799,
-    "image": "",
     "stock": {
       "M": 12,
       "L": 10,
       "XL": 5
-    }
+    },
+    "images": [],
+    "colors": []
   }
 ]
