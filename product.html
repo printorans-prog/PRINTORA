@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Product - Printora.NS</title><script src="config.js"></script>
 <style>
-:root{--bg:#ffffff;--fg:#10131c;--mut:#5d6578;--lime:#D4FF3F;--ink:#0b0f1e;--blue:#1b4dff;--card:#f5f7fb;--bd:#e3e7f0}
+:root{--bg:#ffffff;--fg:#10131c;--mut:#5d6578;--lime:#D4FF3F;--ink:#0b0f1e;--blue:#1b4dff;--card:#f5f7fb;--bd:#e3e7f0;--star:#f5a623}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,Segoe UI,Roboto,sans-serif}
 a{color:inherit;text-decoration:none}
@@ -10,49 +10,60 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
 .logo{font-weight:900;font-size:20px}.logo b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--lime);color:#000;margin-right:8px}
 .nl{display:flex;gap:16px;align-items:center;font-weight:600}
 .pill{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:800;border:2px solid var(--ink);color:var(--ink);background:#fff;cursor:pointer;font:inherit;font-weight:800;text-align:center}
-.pill.fill{background:var(--lime);color:#000;border-color:var(--lime)}.pill.dark{background:var(--ink);color:#fff}
-.pill:disabled{opacity:.4;cursor:not-allowed}
-main{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;padding:26px clamp(14px,4vw,48px) 100px;max-width:1200px;margin:0 auto}
+.pill.fill{background:var(--lime);color:#000;border-color:var(--lime)}.pill.dark{background:var(--ink);color:#fff}.pill:disabled{opacity:.4;cursor:not-allowed}
+main{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:36px;padding:24px clamp(14px,4vw,48px) 40px;max-width:1040px;margin:0 auto}
 .crumb{grid-column:1/-1;color:var(--mut);font-size:14px}
-.big{aspect-ratio:3/4;border-radius:18px;background:var(--card);overflow:hidden;border:1px solid var(--bd)}
+.big{aspect-ratio:4/5;border-radius:16px;background:var(--card);overflow:hidden;border:1px solid var(--bd)}
 .big img{width:100%;height:100%;object-fit:cover}
-.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
-.thumbs div{aspect-ratio:1;border-radius:12px;overflow:hidden;border:2px solid var(--bd);background:var(--card);cursor:pointer}.thumbs div.on{border-color:var(--ink)}.thumbs img{width:100%;height:100%;object-fit:cover}
-h1{margin:0;font-size:clamp(24px,3.4vw,36px);line-height:1.15}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.thumbs div{aspect-ratio:1;border-radius:10px;overflow:hidden;border:2px solid var(--bd);background:var(--card);cursor:pointer}.thumbs div.on{border-color:var(--ink)}.thumbs img{width:100%;height:100%;object-fit:cover}
+h1{margin:0;font-size:clamp(22px,3vw,30px);line-height:1.2}
 .code{display:inline-block;margin:8px 0;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:2px 10px;font-weight:700;font-size:14px}
-.price{font-size:34px;font-weight:900;margin:6px 0 4px}.tax{color:var(--mut);font-size:13px}
-h3{margin:20px 0 8px;font-size:15px}
+.rate{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:14px;flex-wrap:wrap}.stars{color:var(--star);letter-spacing:2px;font-size:18px}
+.price{font-size:30px;font-weight:900;margin:8px 0 2px}.tax{color:var(--mut);font-size:13px}
+h3{margin:18px 0 8px;font-size:15px}
 .opts{display:flex;gap:8px;flex-wrap:wrap}
-.opt{padding:10px 18px;border:2px solid var(--bd);border-radius:10px;background:#fff;color:var(--fg);cursor:pointer;font:inherit;min-width:48px}.opt.on{border-color:var(--ink);background:var(--lime);font-weight:800}.opt:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.opt{padding:9px 16px;border:2px solid var(--bd);border-radius:10px;background:#fff;color:var(--fg);cursor:pointer;font:inherit;min-width:46px}.opt.on{border-color:var(--ink);background:var(--lime);font-weight:800}.opt:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
 textarea{width:100%;background:#fff;color:var(--fg);border:2px solid var(--bd);border-radius:10px;padding:10px;font:inherit}
-.qty{display:flex;align-items:center;gap:12px}.qty button{width:42px;height:42px;border-radius:10px;border:2px solid var(--bd);background:#fff;font-size:20px;cursor:pointer}
-.actions{display:flex;gap:10px;margin-top:22px}.actions .pill{flex:1}
-.desc{margin-top:26px;border-top:1px solid var(--bd);padding-top:16px;white-space:pre-line;color:#2a3042}
+.qty{display:flex;align-items:center;gap:12px}.qty button{width:40px;height:40px;border-radius:10px;border:2px solid var(--bd);background:#fff;font-size:20px;cursor:pointer}
+.actions{display:flex;gap:10px;margin-top:20px}.actions .pill{flex:1}
+.desc{margin-top:22px;border-top:1px solid var(--bd);padding-top:14px;white-space:pre-line;color:#2a3042}
 .note{color:var(--mut);font-size:14px}
-.trust{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.trust div{background:var(--card);border-radius:12px;padding:10px 12px;font-size:14px}
+.trust{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}.trust div{background:var(--card);border-radius:12px;padding:9px 12px;font-size:14px}
+.wide{max-width:1040px;margin:0 auto;padding:10px clamp(14px,4vw,48px) 30px}
+.wide h2{font-size:22px;margin:0 0 12px}
+.rv{border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin-bottom:10px}.rv b{display:block}.rv p{margin:4px 0 0;color:#2a3042}
+.row{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px}
+.mc{flex:0 0 160px;border:1px solid var(--bd);border-radius:14px;overflow:hidden;background:#fff}
+.mc .i{aspect-ratio:3/4;background:var(--card)}.mc img{width:100%;height:100%;object-fit:cover}.mc div.t{padding:8px 10px;font-size:14px}.mc b{display:block}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-@media(max-width:860px){main{grid-template-columns:1fr;gap:18px}.actions{position:fixed;left:0;right:0;bottom:0;margin:0;padding:10px 14px;background:#fff;border-top:1px solid var(--bd);z-index:6}}
+@media(max-width:860px){main{grid-template-columns:1fr;gap:16px;padding-bottom:90px}.actions{position:fixed;left:0;right:0;bottom:0;margin:0;padding:10px 14px;background:#fff;border-top:1px solid var(--bd);z-index:6}.wide{padding-bottom:90px}}
 </style></head><body>
 <nav><a class="logo" href="index.html"><b>P</b>PRINTORA.NS</a><div class="nl"><a href="shop.html">Shop</a><a href="bulk.html">Bulk</a></div></nav>
 <main id="m"><p>Loading...</p></main>
+<section class="wide" id="rev"></section>
+<section class="wide" id="more"></section>
 <script>
 const C=CONFIG,$=s=>document.querySelector(s);
 const money=n=>C.currency+Number(n).toLocaleString('en-IN');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let p,size='',color='',qty=1,cur=0;
+const star=n=>'\u2605'.repeat(Math.round(n))+'\u2606'.repeat(5-Math.round(n));
+let p,P=[],size='',color='',qty=1,cur=0;
 async function init(){const id=new URLSearchParams(location.search).get('id');
-let P=[];try{P=await (await fetch('products.json?'+Date.now())).json()}catch(e){}
+try{P=await (await fetch('products.json?'+Date.now())).json()}catch(e){}
 p=P.find(x=>x.id==id);
 if(!p){$('#m').innerHTML='<p>This product was not found. <a class="pill fill" href="shop.html">See all products</a></p>';return}
-if(!p.images)p.images=p.image?[p.image]:[];if(!p.colors)p.colors=[];
+if(!p.images)p.images=p.image?[p.image]:[];if(!p.colors)p.colors=[];if(!p.reviews)p.reviews=[];
 document.title=p.name+' - Printora.NS';color=p.colors[0]||'';
-const first=Object.entries(p.stock||{}).find(([,n])=>n>0);size=first?first[0]:'';draw()}
+const first=Object.entries(p.stock||{}).find(([,n])=>n>0);size=first?first[0]:'';draw();drawRev();drawMore()}
+function avg(){return p.reviews.length?p.reviews.reduce((a,r)=>a+r.stars,0)/p.reviews.length:0}
 function draw(){const imgs=p.images,keep=($('#cz')||{}).value||'';
 $('#m').innerHTML=`<div class="crumb"><a href="index.html">Home</a> / <a href="shop.html?cat=${encodeURIComponent(p.category||'')}">${esc(p.category||'Shop')}</a></div>
 <div><div class="big">${imgs[cur]?`<img src="${esc(imgs[cur])}" alt="${esc(p.name)}">`:''}</div>
 <div class="thumbs">${imgs.map((s,i)=>`<div class="${i==cur?'on':''}" onclick="cur=${i};draw()"><img src="${esc(s)}" alt=""></div>`).join('')}</div></div>
 <div><h1>${esc(p.name)}</h1>${p.code?`<div class="code">Code: ${esc(p.code)}</div>`:''}
-<div class="price">${money(p.price)}</div><div class="tax">Fixed price. Custom print included in the quote on WhatsApp.</div>
+<div class="rate">${p.reviews.length?`<span class="stars">${star(avg())}</span><b>${avg().toFixed(1)}</b><a href="#rev">(${p.reviews.length} review${p.reviews.length>1?'s':''})</a>`:'<a href="#rev">Be the first to review</a>'}${p.sold>0?`<span>| ${p.sold}+ sold</span>`:''}</div>
+<div class="price">${money(p.price)}</div><div class="tax">Fixed price. Custom print is confirmed on WhatsApp.</div>
 ${p.colors.length?`<h3>Colour: ${esc(color)}</h3><div class="opts">${p.colors.map(c=>`<button class="opt ${c==color?'on':''}" onclick="color='${esc(c)}';draw()">${esc(c)}</button>`).join('')}</div>`:''}
 <h3>Size: ${esc(size)}</h3><div class="opts">${Object.entries(p.stock||{}).map(([s,n])=>`<button class="opt ${s==size?'on':''}" ${n?'':'disabled'} onclick="size='${esc(s)}';qty=1;draw()">${esc(s)}</button>`).join('')}</div>
 <h3>Quantity</h3><div class="qty"><button onclick="qty=Math.max(1,qty-1);draw()">-</button><b>${qty}</b><button onclick="qty=Math.min(p.stock[size]||1,qty+1);draw()">+</button></div>
@@ -61,6 +72,12 @@ ${p.colors.length?`<h3>Colour: ${esc(color)}</h3><div class="opts">${p.colors.ma
 <div class="actions"><button class="pill dark" onclick="addc()" ${size?'':'disabled'}>Add to cart</button><button class="pill fill" onclick="buy()" ${size?'':'disabled'}>Buy on WhatsApp</button></div>
 <div class="trust"><div>Premium fabric</div><div>Fully customizable</div><div>Delivery across India</div><div>Bulk orders welcome</div></div>
 ${p.description?`<div class="desc"><h3 style="margin-top:0">About this product</h3>${esc(p.description)}</div>`:''}</div>`}
+function drawRev(){$('#rev').innerHTML=`<h2>Customer reviews</h2>${p.reviews.length?p.reviews.map(r=>`<div class="rv"><span class="stars">${star(r.stars)}</span><b>${esc(r.name||'Customer')}</b><p>${esc(r.text||'')}</p></div>`).join(''):'<p class="note">No reviews yet for this product.</p>'}
+<a class="pill" href="#" onclick="wr();return false">Write a review on WhatsApp</a>`}
+function wr(){const m=`Review for ${p.name}${p.code?' ('+p.code+')':''}\n\nMy name:\nStars (1 to 5):\nMy review:`;window.open(`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(m)}`,'_blank')}
+function drawMore(){const l=P.filter(x=>x.id!=p.id).sort((a,b)=>(b.category==p.category)-(a.category==p.category)).slice(0,10);
+if(!l.length){$('#more').innerHTML='';return}
+$('#more').innerHTML=`<h2>More like this</h2><div class="row">${l.map(x=>{const im=(x.images&&x.images[0])||x.image||'';return `<a class="mc" href="product.html?id=${esc(x.id)}"><div class="i">${im?`<img src="${esc(im)}" alt="" loading="lazy">`:''}</div><div class="t">${esc(x.name)}<b>${money(x.price)}</b></div></a>`}).join('')}</div>`}
 function addc(){let cart=[];try{cart=JSON.parse(localStorage.cart||'[]')}catch(e){}
 const cz=$('#cz').value.trim();const i=cart.find(x=>x.id==p.id&&x.s==size&&x.c==color&&(x.z||'')==cz);
 if(i)i.q+=qty;else cart.push({id:p.id,s:size,c:color,q:qty,z:cz});localStorage.cart=JSON.stringify(cart);location.href='shop.html?cart=1'}
