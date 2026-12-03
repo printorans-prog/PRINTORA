@@ -5,14 +5,17 @@
     "category": "",
     "price": 0,
     "stock": {
-      "S": 0,
+      "S": 10,
       "M": 0,
-      "L": 0
+      "L": 0,
+      "XL": 0
     },
     "images": [],
     "colors": [],
     "code": "",
-    "description": ""
+    "description": "",
+    "reviews": [],
+    "sold": 0
   },
   {
     "id": "p1",
@@ -31,10 +34,14 @@
       "images/p1-1796275459983665.jpg"
     ],
     "colors": [
-      "fgsdzfg"
+      "Black",
+      "White",
+      "Maroon"
     ],
     "code": "frgedfg",
-    "description": "sdgs"
+    "description": "sdgs",
+    "reviews": [],
+    "sold": 0
   },
   {
     "id": "p2",
@@ -49,7 +56,9 @@
     "images": [],
     "colors": [],
     "code": "",
-    "description": ""
+    "description": "",
+    "reviews": [],
+    "sold": 0
   },
   {
     "id": "p3",
@@ -64,7 +73,9 @@
     "images": [],
     "colors": [],
     "code": "",
-    "description": ""
+    "description": "",
+    "reviews": [],
+    "sold": 0
   },
   {
     "id": "p4",
@@ -79,6 +90,8 @@
     "images": [],
     "colors": [],
     "code": "",
-    "description": ""
+    "description": "",
+    "reviews": [],
+    "sold": 0
   }
 ]
