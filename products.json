@@ -1,21 +1,25 @@
 [
   {
     "id": "p1796164485167",
-    "name": "New product",
-    "category": "",
-    "price": 0,
+    "name": "nitw shirt",
+    "category": "polo",
+    "price": 900,
     "stock": {
       "S": 10,
       "M": 0,
       "L": 0,
       "XL": 0
     },
-    "images": [],
-    "colors": [],
-    "code": "",
+    "images": [
+      "images/p1796164485167-1796427283358954.jpg"
+    ],
+    "colors": [
+      "Black"
+    ],
+    "code": "457",
     "description": "",
     "reviews": [],
-    "sold": 0
+    "sold": 50
   },
   {
     "id": "p1",
