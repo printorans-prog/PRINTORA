@@ -1,99 +1,82 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Printora.NS - Custom hoodies and t-shirts</title>
-<script src="config.js"></script>
+<script src="config.js"></script><link rel="stylesheet" href="style.css">
 <style>
-:root{--bg:#04060d;--fg:#f4f6ff;--mut:#aab2c8;--lime:#D4FF3F;--blue:#1b4dff;--card:#0b1020;--bd:#1b2440}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(1100px 560px at 85% -8%,#0b1e66 0%,transparent 60%),radial-gradient(700px 400px at -5% 40%,rgba(212,255,63,.07) 0%,transparent 60%),repeating-linear-gradient(115deg,transparent 0 46px,rgba(27,77,255,.08) 46px 47px),var(--bg);color:var(--fg);font:16px/1.55 system-ui,Segoe UI,Roboto,sans-serif}
-a{color:inherit;text-decoration:none}
-nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:20px;padding:12px clamp(14px,4vw,56px);background:rgba(4,6,13,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
-.logo{font-weight:900;font-size:22px;white-space:nowrap}.logo b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--lime);color:#000;margin-right:8px}
-nav .links{display:flex;gap:20px;flex:1;margin-left:10px}nav .links a{font-weight:600;color:var(--mut)}nav .links a:hover,nav .links a.on{color:var(--lime)}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:999px;font-weight:800;border:2px solid var(--lime);color:var(--lime);background:none;cursor:pointer;font:inherit;font-weight:800;transition:transform .15s}
-.pill.fill{background:var(--lime);color:#000}.pill:hover{transform:scale(1.04)}
-.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:20px;align-items:center;padding:34px clamp(14px,4vw,56px) 24px}
-.tag{color:var(--mut);font-size:13px;font-weight:700;letter-spacing:.12em}
-h1{font-size:clamp(34px,5.6vw,68px);line-height:1.02;margin:14px 0;letter-spacing:-.03em}h1 em{display:block;color:var(--lime);font-style:italic}
-.bar{width:90px;height:4px;background:var(--lime);margin:0 0 16px}.hero p{color:var(--mut);max-width:46ch}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
-.perks{display:flex;gap:20px;flex-wrap:wrap;color:var(--mut);font-size:14px}.perks div{border-right:1px solid var(--bd);padding-right:20px}.perks div:last-child{border:0}.perks b{display:block;color:var(--fg)}
-.heroimg{display:grid;place-items:center}.heroimg img{width:min(100%,500px);border-radius:24px;display:block}
-.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:10px clamp(14px,4vw,56px)}
-.big{display:flex;justify-content:space-between;align-items:center;gap:10px;overflow:hidden;background:linear-gradient(135deg,#0b1636,#070b18);border:1px solid var(--bd);border-radius:18px;padding:18px 20px;min-height:130px;transition:border-color .2s}
-.big:hover{border-color:var(--lime)}.big h3{margin:0;font-size:22px;font-style:italic}.big p{margin:2px 0 10px;color:var(--mut);font-size:14px}
-.go{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--lime);color:var(--lime)}
-.big .pic{width:44%;max-width:150px;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#0a1230;flex:none}.big .pic img{width:100%;height:100%;object-fit:cover}
-.big.more{background:linear-gradient(135deg,#1a2406,#0b1636)}
-.cats{display:flex;gap:12px;overflow-x:auto;padding:16px clamp(14px,4vw,56px) 4px}
-.ct{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:6px;width:92px;font-size:13px;font-weight:700;text-align:center}
-.ct i{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#0b1636;border:1px solid var(--bd);font-style:normal;font-size:26px;overflow:hidden}.ct i img{width:100%;height:100%;object-fit:cover}.ct:hover i{border-color:var(--lime)}
-.row{padding:26px clamp(14px,4vw,56px) 4px}.rh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
-.rh h2{margin:0;font-size:clamp(20px,3vw,28px);font-style:italic}.rh h2 i{color:var(--lime)}.rh a{color:var(--lime);font-weight:700}
-.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
-.pc{display:block;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:9px;transition:.2s}.pc:hover{border-color:var(--lime);transform:translateY(-4px)}
-.pi{aspect-ratio:3/4;border-radius:12px;background:linear-gradient(135deg,#0e1a40,#0a1024);position:relative;overflow:hidden}.pi img{width:100%;height:100%;object-fit:cover}
-.sold{position:absolute;left:8px;bottom:8px;background:var(--lime);color:#000;border-radius:999px;font-size:12px;font-weight:800;padding:2px 10px}
-.pc h3{margin:9px 0 0;font-size:15px;line-height:1.25}.pc .m{color:var(--mut);font-size:13px}.pc .pr{color:var(--lime);font-weight:900;font-size:18px}
-.bulk{margin:30px clamp(14px,4vw,56px);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:28px;border-radius:20px;border:1px solid var(--bd);background:linear-gradient(110deg,#0a1a5c,#04060d 70%)}
-.bulk h2{margin:0;font-size:clamp(22px,3.2vw,36px);font-style:italic}.bulk h2 i{color:var(--lime)}.bulk p{margin:4px 0 0;color:var(--mut)}
-.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;padding:14px clamp(14px,4vw,56px) 36px;text-align:center}
-.trust div{border-right:1px solid var(--bd);padding:6px}.trust div:last-child{border:0}.trust b{display:block}.trust span{color:var(--mut);font-size:14px}
-footer{padding:24px clamp(14px,4vw,56px);color:var(--mut);border-top:1px solid var(--bd)}
-:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
-@media(max-width:860px){.hero{grid-template-columns:1fr}.three{grid-template-columns:1fr}nav .links{display:none}nav{justify-content:space-between}.pg{grid-template-columns:1fr 1fr}.perks div{padding-right:12px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.sbar{display:flex;gap:8px;padding:14px 0 6px}.sbar input{flex:1;border:2px solid var(--bd);border-radius:14px;padding:13px 16px;font-size:16px;min-width:0}.sbar input:focus{border-color:var(--vio);outline:0}
+.slider{position:relative;margin-top:8px;border-radius:22px;overflow:hidden;background:var(--soft)}
+.sl{display:none;position:relative;min-height:220px;background:linear-gradient(120deg,var(--vio),#9b6bff)}.sl.on{display:block}
+.sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sl .tx{position:relative;padding:clamp(20px,5vw,48px);color:#fff;max-width:560px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sl h2{margin:0 0 6px;font-size:clamp(26px,5vw,44px);line-height:1.05}.sl p{margin:0 0 14px}
+.dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:7px}.dots i{width:9px;height:9px;border-radius:50%;background:#fff8;cursor:pointer}.dots i.on{background:#fff;width:24px;border-radius:9px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center;padding:30px 0 6px}
+.hero h1{font-size:clamp(32px,5.4vw,60px);line-height:1.04;margin:0 0 12px;letter-spacing:-.02em}.hero h1 em{font-style:normal;color:var(--vio)}
+.hero p{color:var(--mut);max-width:46ch}.cta{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.hero .pic{background:var(--soft);border-radius:26px;padding:14px;display:grid;place-items:center}.hero .pic img{width:min(100%,430px);border-radius:20px;display:block}
+.perks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}.perks div{background:var(--soft);border-radius:14px;padding:10px;text-align:center;font-size:14px}.perks b{display:block;color:var(--vio)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-top:26px}
+.cd{display:flex;justify-content:space-between;align-items:center;gap:10px;border-radius:20px;padding:18px 20px;min-height:130px;color:#fff;overflow:hidden}
+.cd h3{margin:0;font-size:22px}.cd p{margin:2px 0 10px;opacity:.9;font-size:14px}.cd .go{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--vio);font-weight:900}
+.cd .pic{width:42%;max-width:140px;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#fff3;flex:none}.cd .pic img{width:100%;height:100%;object-fit:cover}
+.c1{background:linear-gradient(120deg,var(--vio),#9b6bff)}.c2{background:linear-gradient(120deg,var(--org),#ffa24d)}.c3{background:linear-gradient(120deg,#1d1640,#4a3a96)}
+.bulk{margin-top:34px;border-radius:22px;padding:26px;background:var(--soft);border:2px dashed var(--vio);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.bulk h2{margin:0;font-size:clamp(22px,3vw,32px)}.bulk p{margin:4px 0 0;color:var(--mut)}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px;text-align:center}.trust div{padding:8px}.trust b{display:block;color:var(--vio)}.trust span{color:var(--mut);font-size:14px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.perks,.trust{grid-template-columns:1fr 1fr}.sl{min-height:190px}}
 </style></head><body>
-<nav><a class="logo" href="index.html"><b>P</b>PRINTORA.NS</a>
-<div class="links"><a class="on" href="index.html">Home</a><a href="shop.html">Shop</a><a href="bulk.html">Bulk Orders</a></div>
-<a class="pill" href="shop.html?cart=1">Cart</a><a class="pill fill" id="wa1" href="#" target="_blank">Order on WhatsApp</a></nav>
+<header class="top"><div class="wrap"><a class="logo" href="index.html"><img src="logo.png" alt="" onerror="this.style.display='none'">Printora.NS</a>
+<nav class="menu" aria-label="Main"><a class="on" href="index.html">Home</a><a href="shop.html">Shop</a><a href="college.html">College</a><a href="bulk.html">Bulk Orders</a></nav>
+<div class="icons"><a class="ic" id="ig" href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM17.2 5.8a1 1 0 1 1-1 1 1 1 0 0 1 1-1z"/></svg></a>
+<a class="ic" href="shop.html?cart=1" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M7 18a2 2 0 1 0 2 2 2 2 0 0 0-2-2zm10 0a2 2 0 1 0 2 2 2 2 0 0 0-2-2zM3 2v2h2l3.6 7.6-1.4 2.4A2 2 0 0 0 9 17h11v-2H9.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5A1 1 0 0 0 22.4 4H6.2l-.9-2z"/></svg><span class="n" id="cn">0</span></a></div></div></header>
 
-<header class="hero">
-<div><div class="tag">CUSTOM APPAREL &nbsp;&bull;&nbsp; TEAM GEAR &nbsp;&bull;&nbsp; EVENTS &amp; BRANDS</div>
-<h1>Custom Apparel <em>Your Style, Your Identity</em></h1><div class="bar"></div>
-<p>Premium hoodies, t-shirts and merchandise with custom designs, bulk orders and brand solutions for every occasion.</p>
-<div class="cta"><a class="pill fill" href="shop.html">Shop Now</a><a class="pill" id="wa2" href="#" target="_blank">Order on WhatsApp</a></div>
-<div class="perks"><div><b>Premium</b>Quality</div><div><b>Custom</b>Designs</div><div><b>Fast</b>Delivery</div><div><b>Bulk</b>Orders</div></div></div>
-<div class="heroimg"><img src="hero.png.jpeg" alt="Black hoodie with lime P logo"></div>
-</header>
+<main class="wrap">
+<form class="sbar" onsubmit="go(event)"><input id="q" placeholder="Search hoodies, t-shirts, polo, jersey" aria-label="Search"><button class="btn org">Search</button></form>
 
-<section class="three">
-<a class="big" href="shop.html?cat=Hoodies"><div><h3>Hoodies</h3><p>Premium Comfort</p><span class="go">&rarr;</span></div><div class="pic" id="picH"></div></a>
-<a class="big" href="shop.html?cat=T-shirts"><div><h3>T-Shirts</h3><p>Everyday Essential</p><span class="go">&rarr;</span></div><div class="pic" id="picT"></div></a>
-<a class="big more" href="shop.html"><div><h3>View more products</h3><p>Round neck, polo, sweatshirts and more</p><span class="go">&rarr;</span></div></a>
+<div class="slider" id="slider" hidden><div id="slides"></div><div class="dots" id="dots"></div></div>
+
+<section class="hero"><div><h1>Wear your <em>idea</em>. We print it.</h1><p>Custom hoodies, t-shirts and polos for students, teams and brands. Pick a design, pay by UPI, and we print it for you.</p>
+<div class="cta"><a class="btn org" href="shop.html">Shop now</a><a class="btn" href="college.html">College orders</a></div>
+<div class="perks"><div><b>Premium</b>quality</div><div><b>Custom</b>designs</div><div><b>Fast</b>delivery</div><div><b>Bulk</b>orders</div></div></div>
+<div class="pic"><img src="hero.png.jpeg" alt="Printora hoodie"></div></section>
+
+<section class="cards">
+<a class="cd c1" href="shop.html?cat=Hoodies"><div><h3>Hoodies</h3><p>Premium comfort</p><span class="go">&rarr;</span></div><div class="pic" id="picH"></div></a>
+<a class="cd c2" href="shop.html?cat=T-shirts"><div><h3>T-Shirts</h3><p>Everyday essential</p><span class="go">&rarr;</span></div><div class="pic" id="picT"></div></a>
+<a class="cd c3" href="college.html"><div><h3>College</h3><p>Fests, branches, sports</p><span class="go">&rarr;</span></div></a>
 </section>
 
-<nav class="cats" id="cats" aria-label="Categories" style="position:static;background:none;border:0;backdrop-filter:none"></nav>
-
+<div class="chips" id="cats"></div>
 <div id="rows"></div>
 
-<section class="bulk"><div><h2><i>Bulk</i> &amp; Custom Orders?</h2><p>Apparel and merchandise for events, teams, organizations and brands.</p></div><a class="pill fill" href="bulk.html">Get a Quote</a></section>
+<section class="bulk"><div><h2>Bulk and custom orders?</h2><p>For events, teams, colleges and brands. Talk to us directly.</p></div><a class="btn vio" href="bulk.html">Get a quote</a></section>
+<section class="trust"><div><b>Premium fabrics</b><span>Comfort and durability</span></div><div><b>Fully customizable</b><span>Your design, our print</span></div><div><b>Delivery across India</b><span>Reliable and on time</span></div><div><b>Easy UPI payment</b><span>Scan, pay, done</span></div></section>
+</main>
 
-<section class="trust"><div><b>Premium Fabrics</b><span>Comfort &amp; durability</span></div><div><b>Fully Customizable</b><span>Your design, our print</span></div><div><b>Delivery Across India</b><span>Reliable &amp; on time</span></div><div><b>Trusted by Teams</b><span>Events &amp; brands</span></div></section>
-<footer id="foot"></footer>
+<footer class="foot"><div class="wrap"><div><b>Printora.NS</b><br>Custom printing and branding</div><div>Email: <a id="em" href="#"></a><br><a id="ig2" href="#" target="_blank" rel="noopener">Instagram</a></div></div></footer>
+
+<nav class="bar" aria-label="Bottom"><a class="on" href="index.html"><svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z"/></svg>Home</a><a href="shop.html"><svg viewBox="0 0 24 24"><path d="M4 4h16l-1 5H5zM5 11h14v9H5z"/></svg>Shop</a><a href="college.html"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9zM5 13.2V17l7 4 7-4v-3.8L12 17z"/></svg>College</a><a href="bulk.html"><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4zM8 3h8v3H8z"/></svg>Bulk</a></nav>
 
 <script>
-const C=CONFIG,$=s=>document.querySelector(s);let P=[];
+const C=CONFIG,$=s=>document.querySelector(s);let P=[],B=[],si=0;
 const money=n=>C.currency+Number(n).toLocaleString('en-IN');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const hello=encodeURIComponent('Hi, I want to order from '+C.storeName);
-['wa1','wa2'].forEach(i=>$('#'+i).href='https://wa.me/'+C.whatsapp+'?text='+hello);
-$('#foot').textContent='(c) '+new Date().getFullYear()+' '+C.storeName+'. Orders and quotes on WhatsApp.';
 function img(p){return (p.images&&p.images[0])||p.image||''}
+$('#ig').href=$('#ig2').href=C.instagram;$('#em').href='mailto:'+C.email;$('#em').textContent=C.email;
+try{$('#cn').textContent=JSON.parse(localStorage.cart||'[]').reduce((a,i)=>a+i.q,0)}catch(e){}
+function go(e){e.preventDefault();location.href='shop.html?q='+encodeURIComponent($('#q').value.trim())}
 function card(p){const tot=Object.values(p.stock||{}).reduce((a,n)=>a+n,0);
-return `<a class="pc" href="product.html?id=${esc(p.id)}"><div class="pi">${img(p)?`<img src="${esc(img(p))}" alt="${esc(p.name)}" loading="lazy">`:''}${tot?'':'<span class="sold">Sold out</span>'}</div><h3>${esc(p.name)}</h3><div class="m">${p.code?esc(p.code)+' | ':''}${esc(p.category||'')}</div><div class="pr">${money(p.price)}</div></a>`}
-const icons={hood:'\u{1F9E5}',shirt:'\u{1F455}',sweat:'\u{1F9F6}',polo:'\u{1F454}',round:'\u{1F455}'};
-function icon(c){c=c.toLowerCase();return c.includes('hood')?icons.hood:c.includes('sweat')?icons.sweat:c.includes('polo')?icons.polo:icons.shirt}
+return `<a class="pc" href="product.html?id=${esc(p.id)}"><div class="pi">${img(p)?`<img src="${esc(img(p))}" alt="${esc(p.name)}" loading="lazy">`:''}${tot?'':'<span class="tag">Sold out</span>'}</div><div class="pb"><h3>${esc(p.name)}</h3><div class="cd" style="all:unset;display:block;color:var(--mut);font-size:13px">${p.code?esc(p.code)+' | ':''}${esc(p.category||'')}</div><div class="pr">${money(p.price)}</div></div></a>`}
+function slide(){const s=document.querySelectorAll('.sl');if(!s.length)return;s.forEach((x,i)=>x.classList.toggle('on',i==si));document.querySelectorAll('#dots i').forEach((x,i)=>x.classList.toggle('on',i==si))}
 async function load(){try{P=await (await fetch('products.json?'+Date.now())).json()}catch(e){P=[]}
+try{B=(await (await fetch('banners.json?'+Date.now())).json()).filter(b=>b.image||b.title)}catch(e){B=[]}
+if(B.length){$('#slider').hidden=false;$('#slides').innerHTML=B.map(b=>`<div class="sl">${b.image?`<img src="${esc(b.image)}" alt="">`:''}<div class="tx"><h2>${esc(b.title||'')}</h2><p>${esc(b.sub||'')}</p>${b.btn?`<a class="btn org" href="${esc(b.link||'shop.html')}">${esc(b.btn)}</a>`:''}</div></div>`).join('');
+$('#dots').innerHTML=B.map((b,i)=>`<i onclick="si=${i};slide()"></i>`).join('');slide();if(B.length>1)setInterval(()=>{si=(si+1)%B.length;slide()},4500)}
 const h=P.find(p=>(p.category||'').toLowerCase().includes('hood')&&img(p)),t=P.find(p=>(p.category||'').toLowerCase().includes('shirt')&&img(p));
 if(h)$('#picH').innerHTML=`<img src="${esc(img(h))}" alt="">`;else $('#picH').hidden=true;
 if(t)$('#picT').innerHTML=`<img src="${esc(img(t))}" alt="">`;else $('#picT').hidden=true;
 const cs=[...new Set(P.map(p=>p.category).filter(Boolean))];
-$('#cats').innerHTML=cs.map(c=>{const f=P.find(p=>p.category==c&&img(p));return `<a class="ct" href="shop.html?cat=${encodeURIComponent(c)}"><i>${f?`<img src="${esc(img(f))}" alt="">`:icon(c)}</i>${esc(c)}</a>`}).join('');
-let html='';
-cs.forEach((c,k)=>{const l=P.filter(p=>p.category==c).slice(0,6);if(!l.length)return;
-html+=`<section class="row"><div class="rh"><h2><i>${k==0?'Trending':'Popular'}</i> ${esc(c)}</h2><a href="shop.html?cat=${encodeURIComponent(c)}">View All &rarr;</a></div><div class="pg">${l.map(card).join('')}</div></section>`});
-if(P.length>6)html+=`<section class="row"><div class="rh"><h2><i>New</i> Arrivals</h2><a href="shop.html">View All &rarr;</a></div><div class="pg">${P.slice(0,6).map(card).join('')}</div></section>`;
-$('#rows').innerHTML=html||'<p style="padding:20px clamp(14px,4vw,56px);color:var(--mut)">Products will appear here after you add them in admin.</p>'}
+$('#cats').innerHTML=cs.map(c=>`<a class="chip" href="shop.html?cat=${encodeURIComponent(c)}">${esc(c)}</a>`).join('');
+$('#rows').innerHTML=cs.map((c,k)=>{const l=P.filter(p=>p.category==c).slice(0,6);return l.length?`<section class="sec"><div class="rh"><h2>${k==0?'Trending':'Popular'} ${esc(c)}</h2><a href="shop.html?cat=${encodeURIComponent(c)}">View all</a></div><div class="pg">${l.map(card).join('')}</div></section>`:''}).join('')||'<p class="small" style="padding:20px 0">Products will appear here after you add them in admin.</p>'}
 load();
 </script></body></html>
