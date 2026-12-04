@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>College orders - Printora.NS</title><script src="config.js"></script>
+<style>
+:root{--bg:#04060d;--fg:#f4f6ff;--mut:#aab2c8;--lime:#D4FF3F;--blue:#1b4dff;--card:#0b1020;--bd:#1b2440}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 480px at 85% -8%,#0b1e66 0%,transparent 60%),repeating-linear-gradient(115deg,transparent 0 46px,rgba(27,77,255,.08) 46px 47px),var(--bg);color:var(--fg);font:16px/1.55 system-ui,Segoe UI,Roboto,sans-serif}
+a{color:inherit;text-decoration:none}
+nav{display:flex;align-items:center;gap:18px;padding:12px clamp(14px,4vw,56px);background:rgba(4,6,13,.9);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:9}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:20px;white-space:nowrap}.logo img{height:34px;width:auto;border-radius:6px}
+nav .links{display:flex;gap:18px;flex:1}nav .links a{font-weight:600;color:var(--mut)}nav .links a.on,nav .links a:hover{color:var(--lime)}
+.pill{display:inline-flex;padding:11px 22px;border-radius:999px;font-weight:800;border:2px solid var(--lime);color:var(--lime);background:none;cursor:pointer;font:inherit;font-weight:800}.pill.fill{background:var(--lime);color:#000}
+.stripe{height:4px;background:linear-gradient(90deg,var(--lime),var(--blue))}
+header.h{padding:34px clamp(14px,4vw,56px) 10px}h1{font-size:clamp(30px,5vw,54px);line-height:1.05;margin:0 0 8px;font-style:italic}h1 em{color:var(--lime)}
+header.h p{color:var(--mut);max-width:56ch;margin:0}
+.quote{margin:20px clamp(14px,4vw,56px);padding:18px;border:1px solid var(--bd);border-radius:18px;background:linear-gradient(110deg,#0a1a5c,#04060d 70%);display:grid;grid-template-columns:repeat(4,1fr) auto;gap:10px;align-items:end}
+.quote label{font-size:13px;color:var(--mut);display:block}.quote input,.quote select{width:100%;background:#060a18;color:var(--fg);border:1px solid var(--bd);border-radius:10px;padding:10px;font:inherit}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:6px clamp(14px,4vw,56px)}.tab{white-space:nowrap;padding:9px 18px;border-radius:999px;border:1px solid var(--bd);background:#0b1020;color:var(--fg);cursor:pointer;font:inherit;font-weight:700}.tab.on{background:var(--lime);color:#000;border-color:var(--lime)}
+.sec{padding:18px clamp(14px,4vw,56px) 4px}.sec h2{margin:0 0 12px;font-style:italic}.sec h2 i{color:var(--lime)}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.pc{display:block;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:9px;transition:.2s}.pc:hover{border-color:var(--lime);transform:translateY(-4px)}
+.pi{aspect-ratio:3/4;border-radius:12px;background:#0a1230;overflow:hidden}.pi img{width:100%;height:100%;object-fit:cover}
+.pc h3{margin:9px 0 0;font-size:15px}.pc .m{color:var(--mut);font-size:13px}.pc .pr{color:var(--lime);font-weight:900;font-size:18px}
+.empty{color:var(--mut);padding:6px 0 14px}
+footer{padding:24px clamp(14px,4vw,56px);color:var(--mut);border-top:1px solid var(--bd);margin-top:30px}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+@media(max-width:860px){nav .links{display:none}nav{justify-content:space-between}.quote{grid-template-columns:1fr 1fr}.quote .pill{grid-column:1/-1;justify-content:center}.pg{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<nav><a class="logo" href="index.html"><img src="logo.png" alt="" onerror="this.style.display='none'">PRINTORA.NS</a>
+<div class="links"><a href="index.html">Home</a><a href="shop.html">Shop</a><a class="on" href="college.html">College</a><a href="bulk.html">Bulk Orders</a></div><a class="pill" href="shop.html?cart=1">Cart</a></nav>
+<div class="stripe"></div>
+<header class="h"><h1>Made for <em>college</em></h1><p>Fest t-shirts, department tees, class hoodies, farewell shirts and sports jerseys. Pick a section, or ask for a bulk quote for your whole college.</p></header>
+<section class="quote"><div><label>College name<input id="cn"></label></div><div><label>Section<select id="cs"></select></label></div><div><label>Quantity<input id="cq" type="number" min="10" value="25"></label></div><div><label>Your phone<input id="cp" type="tel"></label></div><button class="pill fill" onclick="ask()">Bulk quote on WhatsApp</button></section>
+<div class="tabs" id="tabs"></div><div id="secs"></div>
+<footer id="foot"></footer>
+<script>
+const C=CONFIG,$=s=>document.querySelector(s);let P=[];
+const S=['Regular fit round neck','Oversized round neck','Polo','Hoodies','Jersey'];
+const money=n=>C.currency+Number(n).toLocaleString('en-IN');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function img(p){return (p.images&&p.images[0])||p.image||''}
+$('#cs').innerHTML=S.map(s=>`<option>${s}</option>`).join('');
+$('#foot').textContent='(c) '+new Date().getFullYear()+' '+C.storeName+'. Orders and quotes on WhatsApp.';
+$('#tabs').innerHTML=S.map((s,i)=>`<a class="tab" href="#s${i}">${s}</a>`).join('');
+function card(p){return `<a class="pc" href="product.html?id=${esc(p.id)}"><div class="pi">${img(p)?`<img src="${esc(img(p))}" alt="${esc(p.name)}" loading="lazy">`:''}</div><h3>${esc(p.name)}</h3><div class="m">${p.code?esc(p.code):''}</div><div class="pr">${money(p.price)}</div></a>`}
+async function load(){try{P=await (await fetch('products.json?'+Date.now())).json()}catch(e){P=[]}
+$('#secs').innerHTML=S.map((s,i)=>{const l=P.filter(p=>(p.category||'').trim().toLowerCase()==s.toLowerCase());
+return `<section class="sec" id="s${i}"><h2><i>${esc(s)}</i></h2>${l.length?`<div class="pg">${l.map(card).join('')}</div>`:'<p class="empty">Products coming soon. Ask us on WhatsApp for this section.</p>'}</section>`}).join('')}
+function ask(){const g=id=>$('#'+id).value.trim();if(!g('cn')||!g('cp'))return alert('Please enter your college name and phone number.');
+const m=`College bulk enquiry - ${C.storeName}\n\nCollege: ${g('cn')}\nSection: ${g('cs')}\nQuantity: ${g('cq')}\nPhone: ${g('cp')}`;
+window.open(`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(m)}`,'_blank')}
+load();
+</script></body></html>
