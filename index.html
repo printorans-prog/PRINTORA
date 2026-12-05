@@ -16,9 +16,9 @@
 .hero .pic{background:var(--soft);border-radius:26px;padding:14px;display:grid;place-items:center}.hero .pic img{width:min(100%,430px);border-radius:20px;display:block}
 .perks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}.perks div{background:var(--soft);border-radius:14px;padding:10px;text-align:center;font-size:14px}.perks b{display:block;color:var(--vio)}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-top:26px}
-.cd{display:flex;justify-content:space-between;align-items:center;gap:10px;border-radius:20px;padding:18px 20px;min-height:130px;color:#fff;overflow:hidden}
-.cd h3{margin:0;font-size:22px}.cd p{margin:2px 0 10px;opacity:.9;font-size:14px}.cd .go{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--vio);font-weight:900}
-.cd .pic{width:42%;max-width:140px;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#fff3;flex:none}.cd .pic img{width:100%;height:100%;object-fit:cover}
+.cdx{display:flex;justify-content:space-between;align-items:center;gap:10px;border-radius:20px;padding:18px 20px;min-height:130px;color:#fff;overflow:hidden}
+.cdx h3{margin:0;font-size:22px}.cdx p{margin:2px 0 10px;opacity:.9;font-size:14px}.cdx .go{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--vio);font-weight:900}
+.cdx .pic{width:42%;max-width:140px;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#fff3;flex:none}.cdx .pic img{width:100%;height:100%;object-fit:cover}
 .c1{background:linear-gradient(120deg,var(--vio),#9b6bff)}.c2{background:linear-gradient(120deg,var(--org),#ffa24d)}.c3{background:linear-gradient(120deg,#1d1640,#4a3a96)}
 .bulk{margin-top:34px;border-radius:22px;padding:26px;background:var(--soft);border:2px dashed var(--vio);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
 .bulk h2{margin:0;font-size:clamp(22px,3vw,32px)}.bulk p{margin:4px 0 0;color:var(--mut)}
@@ -41,9 +41,9 @@
 <div class="pic"><img src="hero.png.jpeg" alt="Printora hoodie"></div></section>
 
 <section class="cards">
-<a class="cd c1" href="shop.html?cat=Hoodies"><div><h3>Hoodies</h3><p>Premium comfort</p><span class="go">&rarr;</span></div><div class="pic" id="picH"></div></a>
-<a class="cd c2" href="shop.html?cat=T-shirts"><div><h3>T-Shirts</h3><p>Everyday essential</p><span class="go">&rarr;</span></div><div class="pic" id="picT"></div></a>
-<a class="cd c3" href="college.html"><div><h3>College</h3><p>Fests, branches, sports</p><span class="go">&rarr;</span></div></a>
+<a class="cdx c1" href="shop.html?cat=Hoodies"><div><h3>Hoodies</h3><p>Premium comfort</p><span class="go">&rarr;</span></div><div class="pic" id="picH"></div></a>
+<a class="cdx c2" href="shop.html?cat=T-shirts"><div><h3>T-Shirts</h3><p>Everyday essential</p><span class="go">&rarr;</span></div><div class="pic" id="picT"></div></a>
+<a class="cdx c3" href="college.html"><div><h3>College</h3><p>Fests, branches, sports</p><span class="go">&rarr;</span></div></a>
 </section>
 
 <div class="chips" id="cats"></div>
@@ -66,9 +66,10 @@ $('#ig').href=$('#ig2').href=C.instagram;$('#em').href='mailto:'+C.email;$('#em'
 try{$('#cn').textContent=JSON.parse(localStorage.cart||'[]').reduce((a,i)=>a+i.q,0)}catch(e){}
 function go(e){e.preventDefault();location.href='shop.html?q='+encodeURIComponent($('#q').value.trim())}
 function card(p){const tot=Object.values(p.stock||{}).reduce((a,n)=>a+n,0);
-return `<a class="pc" href="product.html?id=${esc(p.id)}"><div class="pi">${img(p)?`<img src="${esc(img(p))}" alt="${esc(p.name)}" loading="lazy">`:''}${tot?'':'<span class="tag">Sold out</span>'}</div><div class="pb"><h3>${esc(p.name)}</h3><div class="cd" style="all:unset;display:block;color:var(--mut);font-size:13px">${p.code?esc(p.code)+' | ':''}${esc(p.category||'')}</div><div class="pr">${money(p.price)}</div></div></a>`}
+return `<a class="pc" href="product.html?id=${esc(p.id)}"><div class="pi">${img(p)?`<img src="${esc(img(p))}" alt="${esc(p.name)}" loading="lazy">`:''}${tot?'':'<span class="tag">Sold out</span>'}</div><div class="pb"><h3>${esc(p.name)}</h3><div class="cd">${p.code?esc(p.code)+' | ':''}${esc(p.category||'')}</div><div class="pr">${money(p.price)}</div></div></a>`}
 function slide(){const s=document.querySelectorAll('.sl');if(!s.length)return;s.forEach((x,i)=>x.classList.toggle('on',i==si));document.querySelectorAll('#dots i').forEach((x,i)=>x.classList.toggle('on',i==si))}
 async function load(){try{P=await (await fetch('products.json?'+Date.now())).json()}catch(e){P=[]}
+P=P.filter(p=>!(p.college&&p.college.trim()));
 try{B=(await (await fetch('banners.json?'+Date.now())).json()).filter(b=>b.image||b.title)}catch(e){B=[]}
 if(B.length){$('#slider').hidden=false;$('#slides').innerHTML=B.map(b=>`<div class="sl">${b.image?`<img src="${esc(b.image)}" alt="">`:''}<div class="tx"><h2>${esc(b.title||'')}</h2><p>${esc(b.sub||'')}</p>${b.btn?`<a class="btn org" href="${esc(b.link||'shop.html')}">${esc(b.btn)}</a>`:''}</div></div>`).join('');
 $('#dots').innerHTML=B.map((b,i)=>`<i onclick="si=${i};slide()"></i>`).join('');slide();if(B.length>1)setInterval(()=>{si=(si+1)%B.length;slide()},4500)}
