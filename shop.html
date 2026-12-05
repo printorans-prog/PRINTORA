@@ -1,68 +1,43 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shop - Printora.NS</title><script src="config.js"></script>
+<title>Shop - Printora.NS</title>
+<script src="config.js"></script><link rel="stylesheet" href="style.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
-:root{--bg:#ffffff;--fg:#10131c;--mut:#5d6578;--lime:#D4FF3F;--ink:#0b0f1e;--blue:#1b4dff;--card:#f5f7fb;--bd:#e3e7f0}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
-a{color:inherit;text-decoration:none}
-nav{display:flex;align-items:center;gap:14px;padding:10px clamp(14px,4vw,48px);background:var(--ink);color:#fff;position:sticky;top:0;z-index:8}
-.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:20px;white-space:nowrap}.logo img{height:34px;width:auto;border-radius:6px}
-nav .sp{flex:1}.nl{display:flex;gap:16px;font-weight:600}
-.stripe{height:4px;background:linear-gradient(90deg,var(--lime),var(--blue))}
-.cartbtn{background:var(--lime);color:#000;border:0;border-radius:999px;padding:9px 16px;font:inherit;font-weight:800;cursor:pointer}
-.cartbtn span{background:#000;color:var(--lime);border-radius:999px;padding:0 7px;margin-left:6px;font-size:13px}
-.pill{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:800;border:2px solid var(--ink);color:var(--ink);background:#fff;cursor:pointer;font:inherit;font-weight:800;text-align:center}
-.pill.fill{background:var(--lime);border-color:var(--lime);color:#000}.pill.dark{background:var(--ink);color:#fff}.pill:disabled{opacity:.4;cursor:not-allowed}
-.tools{display:flex;gap:10px;flex-wrap:wrap;padding:14px clamp(14px,4vw,48px);border-bottom:1px solid var(--bd);position:sticky;top:57px;background:#fff;z-index:7}
-.tools input,.tools select{border:2px solid var(--bd);border-radius:10px;padding:10px 12px;font:inherit;background:#fff;color:var(--fg)}.tools input{flex:1;min-width:160px}
-.chips{display:flex;gap:8px;padding:12px clamp(14px,4vw,48px) 0;overflow-x:auto}
-.chip{white-space:nowrap;padding:8px 16px;border-radius:999px;border:2px solid var(--bd);background:#fff;cursor:pointer;font:inherit;font-weight:700}.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;padding:16px clamp(14px,4vw,48px) 60px}
-.pc{background:#fff;border:1px solid var(--bd);border-radius:16px;overflow:hidden;display:block;transition:box-shadow .2s,transform .2s}.pc:hover{box-shadow:0 10px 28px rgba(11,15,30,.12);transform:translateY(-3px)}
-.pi{aspect-ratio:3/4;background:var(--card);position:relative}.pi img{width:100%;height:100%;object-fit:cover}
-.sold{position:absolute;left:8px;bottom:8px;background:var(--ink);color:#fff;border-radius:999px;font-size:12px;font-weight:800;padding:2px 10px}
-.pb{padding:12px}.pb h3{margin:0;font-size:16px;line-height:1.25}.pb .cd{color:var(--mut);font-size:13px}.pb .pr{font-size:20px;font-weight:900;margin-top:4px}
-#drawer{position:fixed;inset:0 0 0 auto;width:min(440px,100%);background:#fff;box-shadow:-10px 0 40px rgba(0,0,0,.2);transform:translateX(100%);transition:transform .25s;overflow:auto;z-index:20;padding:18px}#drawer.o{transform:none}
-.hd{display:flex;justify-content:space-between;align-items:center}.hd h2{margin:0}
-.li{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--bd);font-size:14px}.li small{color:var(--mut);display:block}
-.sec{margin-top:16px;padding:14px;border:1px solid var(--bd);border-radius:14px;background:var(--card)}
-.sec h3{margin:0 0 8px;font-size:15px}
-.sec label{display:block;margin-top:8px;font-size:13px;color:var(--mut)}
-.sec input,.sec textarea{width:100%;background:#fff;color:var(--fg);border:2px solid var(--bd);border-radius:10px;padding:10px;font:inherit}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:900;margin-top:14px}
-.btns{display:grid;gap:10px;margin-top:14px}
-#pay{display:none;margin-top:16px;padding:16px;border:2px solid var(--lime);border-radius:16px;text-align:center;background:#fbffe8}
-#pay.o{display:block}#qr{display:grid;place-items:center;margin:10px 0}#qr img,#qr canvas{border:8px solid #fff;border-radius:8px}
-.amt{font-size:26px;font-weight:900}.small{font-size:13px;color:var(--mut)}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-@media(max-width:560px){#grid{grid-template-columns:1fr 1fr;gap:10px}.nl{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.tools{display:flex;gap:10px;flex-wrap:wrap;padding:14px 0 0}.tools input,.tools select{border:2px solid var(--bd);border-radius:12px;padding:12px;background:#fff;font-size:16px}.tools input{flex:1;min-width:150px}
+#pay{display:none;margin-top:16px;padding:16px;border:2px solid var(--org);border-radius:18px;text-align:center;background:#fff8f1}#pay.o{display:block}
+#qr{display:grid;place-items:center;margin:10px 0}#qr img,#qr canvas{border:8px solid #fff;border-radius:8px}.amt{font-size:28px;font-weight:900;color:var(--vio)}
+#done{display:none;margin-top:16px;padding:18px;border-radius:18px;background:#effaf3;border:2px solid var(--ok);text-align:center}#done.o{display:block}
 </style></head><body>
-<nav><a class="logo" href="index.html"><img src="logo.png" alt="" onerror="this.style.display='none'">PRINTORA.NS</a><div class="nl"><a href="index.html">Home</a><a href="college.html">College</a><a href="bulk.html">Bulk Orders</a></div><div class="sp"></div><button class="cartbtn" onclick="tog()">Cart<span id="c">0</span></button></nav>
-<div class="stripe"></div>
-<div class="tools"><input id="q" placeholder="Search hoodies, t-shirts, code" oninput="draw()"><select id="sort" onchange="draw()"><option value="">Sort: Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></div>
+<header class="top"><div class="wrap"><a class="logo" href="index.html"><img src="logo.png" alt="" onerror="this.style.display='none'">Printora.NS</a>
+<nav class="menu" aria-label="Main"><a href="index.html">Home</a><a class="on" href="shop.html">Shop</a><a href="college.html">College</a><a href="bulk.html">Bulk Orders</a></nav>
+<div class="icons"><a class="ic" id="ig" href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM17.2 5.8a1 1 0 1 1-1 1 1 1 0 0 1 1-1z"/></svg></a>
+<button class="ic" onclick="tog()" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M7 18a2 2 0 1 0 2 2 2 2 0 0 0-2-2zm10 0a2 2 0 1 0 2 2 2 2 0 0 0-2-2zM3 2v2h2l3.6 7.6-1.4 2.4A2 2 0 0 0 9 17h11v-2H9.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5A1 1 0 0 0 22.4 4H6.2l-.9-2z"/></svg><span class="n" id="c">0</span></button></div></div></header>
+
+<main class="wrap">
+<div class="tools"><input id="q" placeholder="Search hoodies, t-shirts, code" oninput="draw()" aria-label="Search"><select id="sort" onchange="draw()"><option value="">Sort: Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></div>
 <div class="chips" id="chips"></div>
-<div id="grid"></div>
+<div class="pg" id="grid" style="padding:16px 0 20px"></div>
+</main>
 
 <aside id="drawer" aria-label="Cart">
-<div class="hd"><h2>Your cart</h2><button class="pill" onclick="tog()">Close</button></div>
+<div class="hd"><h2>Your cart</h2><button class="btn" style="min-height:40px;padding:6px 16px" onclick="tog()">Close</button></div>
 <div id="items"></div><div class="tot"><span>Total</span><span id="t"></span></div>
-<div class="sec"><h3>1. Your details</h3><label>Full name<input id="nm" autocomplete="name"></label><label>Phone number<input id="ph" type="tel" autocomplete="tel"></label></div>
-<div class="sec"><h3>2. Delivery address</h3><label>Street and house number<input id="st" autocomplete="street-address"></label>
-<div class="two"><label>District<input id="di"></label><label>State<input id="sa"></label></div>
-<label>Pin code<input id="pc" inputmode="numeric" maxlength="6" autocomplete="postal-code"></label></div>
-<div class="sec"><h3>3. Print details</h3><label>Extra notes for printing (optional)<textarea id="nt" rows="2" placeholder="Anything to add about colours, text or placement"></textarea></label></div>
-<div class="btns"><button id="upi" class="pill fill" onclick="payUpi()">Pay by UPI</button><button id="go" class="pill dark" onclick="sendWa(false)">Order on WhatsApp first</button></div>
+<div class="box"><h3>1. Your details</h3><label class="field">Full name<input id="nm" autocomplete="name"></label><label class="field">Phone number<input id="ph" type="tel" autocomplete="tel"></label><label class="field">Email (we send your order receipt here)<input id="em" type="email" autocomplete="email"></label></div>
+<div class="box"><h3>2. Delivery address</h3><label class="field">Street and house number<input id="st" autocomplete="street-address"></label>
+<div class="two"><label class="field">District<input id="di"></label><label class="field">State<input id="sa"></label></div>
+<label class="field">Pin code<input id="pc" inputmode="numeric" maxlength="6" autocomplete="postal-code"></label></div>
+<div class="box"><h3>3. Print details</h3><label class="field">Notes for printing (optional)<textarea id="nt" rows="2" placeholder="Colours, text or placement"></textarea></label></div>
+<p><button id="upi" class="btn org block" onclick="payUpi()">Pay by UPI</button></p>
 <div id="pay"><div class="small">Pay exactly</div><div class="amt" id="pa"></div><div id="qr"></div>
-<a id="app" class="pill fill" href="#" style="display:block;margin:8px 0">Pay with UPI app</a>
-<div class="small">On a phone, tap the button. On a laptop, scan the QR with any UPI app. UPI ID: <b id="uid"></b></div>
-<label class="small" style="display:block;margin-top:10px;text-align:left">UPI transaction ID (optional, helps us match your payment)<input id="tx" style="width:100%;border:2px solid var(--bd);border-radius:10px;padding:10px;font:inherit"></label>
-<button class="pill dark" style="width:100%;margin-top:10px" onclick="sendWa(true)">I have paid, send order on WhatsApp</button>
-<p class="small">In WhatsApp, also send your payment screenshot and your design file. We confirm your order after we see the payment.</p></div>
+<a id="app" class="btn vio block" href="#">Pay with UPI app</a>
+<p class="small">On a phone, tap the button. On a laptop, scan the QR with any UPI app. UPI ID: <b id="uid"></b></p>
+<label class="field" style="text-align:left">UPI transaction ID (from your payment app)<input id="tx"></label>
+<button class="btn org block" style="margin-top:10px" onclick="submitOrder()">I have paid, place my order</button></div>
+<div id="done"><b>Thank you! Your order is placed.</b><p class="small">We will check your payment and confirm by phone or email. Your order number is <b id="ono"></b>.</p></div>
 </aside>
+
+<nav class="bar" aria-label="Bottom"><a href="index.html"><svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z"/></svg>Home</a><a class="on" href="shop.html"><svg viewBox="0 0 24 24"><path d="M4 4h16l-1 5H5zM5 11h14v9H5z"/></svg>Shop</a><a href="college.html"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9zM5 13.2V17l7 4 7-4v-3.8L12 17z"/></svg>College</a><a href="bulk.html"><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4zM8 3h8v3H8z"/></svg>Bulk</a></nav>
 
 <script>
 const C=CONFIG,$=s=>document.querySelector(s);let P=[],cart=[],cat='';
@@ -70,36 +45,37 @@ try{cart=JSON.parse(localStorage.cart||'[]')}catch(e){}
 const money=n=>C.currency+Number(n).toLocaleString('en-IN');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function img(p){return (p.images&&p.images[0])||p.image||''}
+$('#ig').href=C.instagram;
 async function load(){try{P=await (await fetch('products.json?'+Date.now())).json()}catch(e){$('#grid').textContent='Could not load products. Refresh the page.'}
 const u=new URLSearchParams(location.search);cat=u.get('cat')||'';$('#q').value=u.get('q')||'';chips();draw();rc();if(u.get('cart'))$('#drawer').classList.add('o')}
-function chips(){const cs=['',...new Set(P.map(p=>p.category).filter(Boolean))];
-$('#chips').innerHTML=cs.map(c=>`<button class="chip ${c==cat?'on':''}" onclick="cat='${esc(c)}';chips();draw()">${c?esc(c):'All'}</button>`).join('')}
+function chips(){const cs=['',...new Set(P.map(p=>p.category).filter(Boolean))];$('#chips').innerHTML=cs.map(c=>`<button class="chip ${c==cat?'on':''}" onclick="cat='${esc(c)}';chips();draw()">${c?esc(c):'All'}</button>`).join('')}
 function draw(){const q=$('#q').value.toLowerCase(),s=$('#sort').value;
 let l=P.filter(p=>(!cat||p.category==cat)&&(p.name+' '+(p.category||'')+' '+(p.code||'')).toLowerCase().includes(q));
 if(s=='lo')l.sort((a,b)=>a.price-b.price);if(s=='hi')l.sort((a,b)=>b.price-a.price);
 $('#grid').innerHTML=l.length?l.map(p=>{const tot=Object.values(p.stock||{}).reduce((a,n)=>a+n,0);
-return `<a class="pc" href="product.html?id=${esc(p.id)}"><div class="pi">${img(p)?`<img src="${esc(img(p))}" alt="${esc(p.name)}" loading="lazy">`:''}${tot?'':'<span class="sold">Sold out</span>'}</div>
-<div class="pb"><h3>${esc(p.name)}</h3><div class="cd">${p.code?esc(p.code)+' | ':''}${esc(p.category||'')}</div><div class="pr">${money(p.price)}</div></div></a>`}).join(''):'<p style="padding:20px">No products match. Clear the search or pick another category.</p>'}
+return `<a class="pc" href="product.html?id=${esc(p.id)}"><div class="pi">${img(p)?`<img src="${esc(img(p))}" alt="${esc(p.name)}" loading="lazy">`:''}${tot?'':'<span class="tag">Sold out</span>'}</div><div class="pb"><h3>${esc(p.name)}</h3><div class="cd">${p.code?esc(p.code)+' | ':''}${esc(p.category||'')}</div><div class="pr">${money(p.price)}</div></div></a>`}).join(''):'<p style="padding:20px 0">No products match. Clear the search or pick another category.</p>'}
 function total(){return cart.reduce((a,i)=>{const p=P.find(x=>x.id==i.id);return a+(p?p.price*i.q:0)},0)}
-function rc(){cart=cart.filter(i=>P.find(p=>p.id==i.id));localStorage.cart=JSON.stringify(cart);
-$('#c').textContent=cart.reduce((a,i)=>a+i.q,0);
+function rc(){cart=cart.filter(i=>P.find(p=>p.id==i.id));localStorage.cart=JSON.stringify(cart);$('#c').textContent=cart.reduce((a,i)=>a+i.q,0);
 $('#items').innerHTML=cart.length?cart.map((i,k)=>{const p=P.find(x=>x.id==i.id);
-return `<div class="li"><span>${esc(p.name)}${p.code?' ('+esc(p.code)+')':''}<small>${i.c?esc(i.c)+', ':''}Size ${esc(i.s)} x ${i.q}${i.z?'<br>Custom: '+esc(i.z):''}</small></span><span>${money(p.price*i.q)}<br><button class="pill" style="padding:2px 10px" onclick="rm(${k})" aria-label="Remove">x</button></span></div>`}).join(''):'<p style="color:var(--mut)">Your cart is empty. Open a product and tap Add to cart.</p>';
-$('#t').textContent=money(total());$('#go').disabled=$('#upi').disabled=!cart.length;$('#pay').classList.remove('o')}
+return `<div class="li"><span>${esc(p.name)}${p.code?' ('+esc(p.code)+')':''}<small>${i.c?esc(i.c)+', ':''}Size ${esc(i.s)} x ${i.q}${i.z?'<br>Custom: '+esc(i.z):''}${i.nm?'<br>Name on it: '+esc(i.nm):''}${i.br?'<br>Branch / number: '+esc(i.br):''}</small></span><span>${money(p.price*i.q)}<br><button class="btn" style="min-height:30px;padding:0 10px" onclick="rm(${k})" aria-label="Remove">x</button></span></div>`}).join(''):'<p class="small">Your cart is empty. Open a product and tap Add to cart.</p>';
+$('#t').textContent=money(total());$('#upi').disabled=!cart.length;$('#pay').classList.remove('o')}
 function rm(k){cart.splice(k,1);rc()}function tog(){$('#drawer').classList.toggle('o')}
 function form(){const g=id=>$('#'+id).value.trim();
-if(!g('nm')||!g('ph')||!g('st')||!g('di')||!g('sa')||!g('pc')){alert('Please fill in your name, phone, street, district, state and pin code.');return null}
+if(!g('nm')||!g('ph')||!g('em')||!g('st')||!g('di')||!g('sa')||!g('pc')){alert('Please fill in your name, phone, email, street, district, state and pin code.');return null}
 if(!/^\d{6}$/.test(g('pc'))){alert('Pin code must be 6 digits.');return null}
-return{nm:g('nm'),ph:g('ph'),st:g('st'),di:g('di'),sa:g('sa'),pc:g('pc'),nt:g('nt')}}
+return{name:g('nm'),phone:g('ph'),email:g('em'),street:g('st'),district:g('di'),state:g('sa'),pincode:g('pc'),notes:g('nt')}}
 function payUpi(){if(!form())return;const t=total(),ref='PRN'+Date.now().toString().slice(-6);
 const link=`upi://pay?pa=${encodeURIComponent(C.upi.id)}&pn=${encodeURIComponent(C.upi.name)}&am=${t.toFixed(2)}&cu=INR&tn=${encodeURIComponent('Printora order '+ref)}`;
 $('#pa').textContent=money(t);$('#uid').textContent=C.upi.id;$('#app').href=link;$('#qr').innerHTML='';
 try{new QRCode($('#qr'),{text:link,width:190,height:190})}catch(e){$('#qr').textContent='QR could not load. Use the button or the UPI ID.'}
 window.payRef=ref;$('#pay').classList.add('o');$('#pay').scrollIntoView({behavior:'smooth'})}
-function sendWa(paid){const f=form();if(!f)return;
-let l=cart.map((i,k)=>{const p=P.find(x=>x.id==i.id);return `${k+1}. ${p.name}${p.code?' ['+p.code+']':''} | ${i.c||'-'} | Size ${i.s} | Qty ${i.q} | ${money(p.price*i.q)}${i.z?'\n   Custom: '+i.z:''}`});
-const pay=paid?`Payment: PAID by UPI, ref ${window.payRef||'-'}, transaction ID ${$('#tx').value.trim()||'not given'}. Screenshot coming next.`:'Payment: not paid yet, please send payment details.';
-const m=`New order from ${C.storeName}\n\n${l.join('\n')}\n\nTotal: ${money(total())}\n${pay}\n\nNotes: ${f.nt||'To be shared in chat'}\n\nName: ${f.nm}\nPhone: ${f.ph}\nStreet: ${f.st}\nDistrict: ${f.di}\nState: ${f.sa}\nPin code: ${f.pc}`;
-window.open(`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(m)}`,'_blank')}
+async function submitOrder(){const f=form();if(!f)return;
+if(!$('#tx').value.trim()){alert('Please enter the UPI transaction ID from your payment app, so we can match your payment.');return}
+if(!C.formspree||C.formspree.includes('FORM_ID')){alert('Order email is not set up yet. Please contact the shop on Instagram.');return}
+const lines=cart.map((i,k)=>{const p=P.find(x=>x.id==i.id);return `${k+1}. ${p.name}${p.code?' ['+p.code+']':''} | ${i.c||'-'} | Size ${i.s} | Qty ${i.q} | ${money(p.price*i.q)}${i.z?' | Custom: '+i.z:''}${i.nm?' | Name on it: '+i.nm:''}${i.br?' | Branch/number: '+i.br:''}`}).join('\n');
+const body={...f,_subject:'New order '+window.payRef+' - '+C.storeName,_replyto:f.email,order_number:window.payRef,items:lines,total:money(total()),upi_transaction_id:$('#tx').value.trim()};
+try{const r=await fetch(C.formspree,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
+if(!r.ok)throw 0;$('#ono').textContent=window.payRef;$('#pay').classList.remove('o');$('#done').classList.add('o');cart=[];rc();$('#done').scrollIntoView({behavior:'smooth'})}
+catch(e){alert('Could not send the order. Please check your internet and try again. Do not pay twice.')}}
 load();
 </script></body></html>
