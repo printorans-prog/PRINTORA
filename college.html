@@ -4,7 +4,10 @@
 <script src="config.js"></script><link rel="stylesheet" href="style.css">
 <style>
 .hero2{margin-top:16px;border-radius:24px;padding:clamp(22px,5vw,46px);background:linear-gradient(120deg,var(--vio),#9b6bff);color:#fff}.hero2 h1{margin:0 0 6px;font-size:clamp(28px,5vw,48px);line-height:1.05}.hero2 p{margin:0;max-width:52ch}
-.quote{margin-top:16px;padding:16px;border-radius:20px;background:var(--soft);display:grid;grid-template-columns:repeat(4,1fr) auto;gap:10px;align-items:end}.quote .field{margin:0}
+.colleges{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;padding:18px 0}
+.col{display:block;text-align:left;background:#fff;border:2px solid var(--bd);border-radius:18px;padding:18px;cursor:pointer;transition:.15s}.col:hover{border-color:var(--vio);box-shadow:0 10px 24px rgba(109,61,242,.15)}.col b{display:block;font-size:18px;color:var(--vio)}.col span{color:var(--mut);font-size:14px}
+.back{display:inline-flex;margin:16px 0 0}
+.quote{margin-top:16px;padding:16px;border-radius:20px;background:var(--soft);display:grid;grid-template-columns:repeat(3,1fr) auto;gap:10px;align-items:end}.quote .field{margin:0}
 .pick{position:fixed;inset:0;background:#1d164099;display:none;place-items:center;z-index:70;padding:14px}.pick.o{display:grid}.pick .card{background:#fff;border-radius:22px;padding:18px;width:min(440px,100%);max-height:92vh;overflow:auto}
 .opts{display:flex;gap:8px;flex-wrap:wrap}.opt{min-width:48px;min-height:44px;padding:8px 16px;border:2px solid var(--bd);border-radius:12px;background:#fff;cursor:pointer;font-weight:700}.opt.on{border-color:var(--vio);background:var(--vio);color:#fff}.opt:disabled{opacity:.35;text-decoration:line-through}
 h3.l{margin:14px 0 6px;font-size:15px}
@@ -15,39 +18,52 @@ h3.l{margin:14px 0 6px;font-size:15px}
 <div class="icons"><a class="ic" id="ig" href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM17.2 5.8a1 1 0 1 1-1 1 1 1 0 0 1 1-1z"/></svg></a>
 <a class="ic" href="shop.html?cart=1" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M7 18a2 2 0 1 0 2 2 2 2 0 0 0-2-2zm10 0a2 2 0 1 0 2 2 2 2 0 0 0-2-2zM3 2v2h2l3.6 7.6-1.4 2.4A2 2 0 0 0 9 17h11v-2H9.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5A1 1 0 0 0 22.4 4H6.2l-.9-2z"/></svg></a></div></div></header>
 <main class="wrap">
-<section class="hero2"><h1>Made for college</h1><p>Fest t-shirts, branch tees, class hoodies, farewell shirts and sports jerseys. Add your name and branch, pay by UPI, done.</p></section>
-<section class="quote" aria-label="Bulk college quote"><label class="field">College name<input id="cn"></label><label class="field">Section<select id="cs"></select></label><label class="field">Quantity<input id="cq" type="number" min="10" value="25"></label><label class="field">Your phone<input id="cp" type="tel"></label><button class="btn vio" onclick="ask()">Bulk quote on WhatsApp</button></section>
+<section class="hero2"><h1>Made for college</h1><p>Fest t-shirts, branch tees, class hoodies, farewell shirts and sports jerseys. Pick your college, add your name and branch, pay by UPI, done.</p></section>
+<div id="list"></div>
+<div id="view" hidden>
+<button class="btn back" onclick="home()">All colleges</button>
+<h2 id="ct" style="margin:16px 0 0"></h2>
 <div class="chips" id="tabs"></div><div id="secs"></div>
+<section class="quote" aria-label="Bulk quote"><label class="field">Section<select id="cs"></select></label><label class="field">Quantity<input id="cq" type="number" min="10" value="25"></label><label class="field">Your phone<input id="cp" type="tel"></label><button class="btn vio" onclick="ask()">Bulk quote on WhatsApp</button></section>
+</div>
 </main>
 
 <div class="pick" id="pick"><div class="card" id="pc"></div></div>
 
 <nav class="bar" aria-label="Bottom"><a href="index.html"><svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z"/></svg>Home</a><a href="shop.html"><svg viewBox="0 0 24 24"><path d="M4 4h16l-1 5H5zM5 11h14v9H5z"/></svg>Shop</a><a class="on" href="college.html"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9zM5 13.2V17l7 4 7-4v-3.8L12 17z"/></svg>College</a><a href="bulk.html"><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4zM8 3h8v3H8z"/></svg>Bulk</a></nav>
 <script>
-const C=CONFIG,$=s=>document.querySelector(s);let P=[],cur=null,size='',color='',qty=1;
+const C=CONFIG,$=s=>document.querySelector(s);let ALL=[],P=[],college='',cur=null,size='',color='',qty=1;
 const S=['Regular fit round neck','Oversized round neck','Polo','Hoodies','Jersey'];
 const money=n=>C.currency+Number(n).toLocaleString('en-IN');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function img(p){return (p.images&&p.images[0])||p.image||''}
-$('#ig').href=C.instagram;$('#cs').innerHTML=S.map(s=>`<option>${s}</option>`).join('');
-$('#tabs').innerHTML=S.map((s,i)=>`<a class="chip" href="#s${i}">${s}</a>`).join('');
+$('#ig').href=C.instagram;
 function card(p){const tot=Object.values(p.stock||{}).reduce((a,n)=>a+n,0);return `<button class="pc" style="text-align:left;padding:0;cursor:pointer" onclick="open_('${esc(p.id)}')"><div class="pi">${img(p)?`<img src="${esc(img(p))}" alt="${esc(p.name)}" loading="lazy">`:''}${tot?'':'<span class="tag">Sold out</span>'}</div><div class="pb"><h3>${esc(p.name)}</h3><div class="cd">${p.code?esc(p.code):''}</div><div class="pr">${money(p.price)}</div></div></button>`}
-async function load(){try{P=await (await fetch('products.json?'+Date.now())).json()}catch(e){P=[]}
-$('#secs').innerHTML=S.map((s,i)=>{const l=P.filter(p=>(p.category||'').trim().toLowerCase()==s.toLowerCase());return `<section class="sec" id="s${i}"><h2>${esc(s)}</h2>${l.length?`<div class="pg">${l.map(card).join('')}</div>`:'<p class="small">Products coming soon in this section.</p>'}</section>`}).join('')}
+async function load(){try{ALL=await (await fetch('products.json?'+Date.now())).json()}catch(e){ALL=[]}
+P=ALL.filter(p=>p.college&&p.college.trim());
+const names=[...new Set(P.map(p=>p.college.trim()))];
+$('#list').innerHTML=names.length?`<div class="colleges">${names.map(n=>`<button class="col" onclick="pickCol('${esc(n).replace(/'/g,"&#39;")}')"><b>${esc(n)}</b><span>${P.filter(p=>p.college.trim()==n).length} product(s)</span></button>`).join('')}</div>`:'<p class="small" style="padding:20px 0">College products are coming soon. Ask us on Instagram to add your college.</p>';
+const want=new URLSearchParams(location.search).get('c');if(want&&names.includes(want))pickCol(want)}
+function pickCol(n){college=n;$('#list').hidden=true;$('#view').hidden=false;$('#ct').textContent=n;
+const L=P.filter(p=>p.college.trim()==n);
+$('#cs').innerHTML=S.map(s=>`<option>${s}</option>`).join('');
+const used=S.filter(s=>L.some(p=>(p.category||'').trim().toLowerCase()==s.toLowerCase()));const other=L.filter(p=>!S.some(s=>s.toLowerCase()==(p.category||'').trim().toLowerCase()));
+$('#tabs').innerHTML=used.map((s,i)=>`<a class="chip" href="#s${i}">${s}</a>`).join('');
+$('#secs').innerHTML=used.map((s,i)=>`<section class="sec" id="s${i}"><h2>${esc(s)}</h2><div class="pg">${L.filter(p=>(p.category||'').trim().toLowerCase()==s.toLowerCase()).map(card).join('')}</div></section>`).join('')+(other.length?`<section class="sec"><h2>More</h2><div class="pg">${other.map(card).join('')}</div></section>`:'');scrollTo(0,0)}
+function home(){$('#view').hidden=true;$('#list').hidden=false;scrollTo(0,0)}
 function open_(id){cur=P.find(x=>x.id==id);if(!cur)return;if(!cur.colors)cur.colors=[];color=cur.colors[0]||'';const f=Object.entries(cur.stock||{}).find(([,n])=>n>0);size=f?f[0]:'';qty=1;drawPick();$('#pick').classList.add('o')}
 function drawPick(){const keepN=($('#nmx')||{}).value||'',keepB=($('#brx')||{}).value||'',keepZ=($('#czx')||{}).value||'';
-$('#pc').innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px"><div><h2 style="margin:0;font-size:20px">${esc(cur.name)}</h2><div class="pr" style="font-size:22px;font-weight:900;color:var(--vio)">${money(cur.price)}</div></div><button class="btn" style="min-height:40px;padding:4px 14px" onclick="$('#pick').classList.remove('o')">Close</button></div>
+$('#pc').innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px"><div><h2 style="margin:0;font-size:20px">${esc(cur.name)}</h2><div style="font-size:22px;font-weight:900;color:var(--vio)">${money(cur.price)}</div></div><button class="btn" style="min-height:40px;padding:4px 14px" onclick="$('#pick').classList.remove('o')">Close</button></div>
 ${cur.colors.length?`<h3 class="l">Colour</h3><div class="opts">${cur.colors.map(c=>`<button class="opt ${c==color?'on':''}" onclick="color='${esc(c)}';drawPick()">${esc(c)}</button>`).join('')}</div>`:''}
 <h3 class="l">Size</h3><div class="opts">${Object.entries(cur.stock||{}).map(([s,n])=>`<button class="opt ${s==size?'on':''}" ${n?'':'disabled'} onclick="size='${esc(s)}';qty=1;drawPick()">${esc(s)}</button>`).join('')}</div>
 <h3 class="l">Quantity</h3><div class="opts"><button class="opt" onclick="qty=Math.max(1,qty-1);drawPick()">-</button><b style="align-self:center;min-width:24px;text-align:center">${qty}</b><button class="opt" onclick="qty=Math.min(cur.stock[size]||1,qty+1);drawPick()">+</button></div>
 <label class="field">Name to print (optional)<input id="nmx" maxlength="30" value="${esc(keepN)}" placeholder="Example: RAHUL"></label>
 <label class="field">Branch, badge or number (optional)<input id="brx" maxlength="30" value="${esc(keepB)}" placeholder="Example: CSE 2026, or 07"></label>
 <label class="field">Anything else to print (optional)<textarea id="czx" rows="2">${esc(keepZ)}</textarea></label>
-<button class="btn org block" style="margin-top:14px" onclick="addc()" ${size?'':'disabled'}>Add to cart</button>
-<a class="small" href="product.html?id=${esc(cur.id)}" style="display:block;text-align:center;margin-top:10px;color:var(--vio)">See full details</a>`}
+<button class="btn org block" style="margin-top:14px" onclick="addc()" ${size?'':'disabled'}>Add to cart</button>`}
 function addc(){let cart=[];try{cart=JSON.parse(localStorage.cart||'[]')}catch(e){}
 cart.push({id:cur.id,s:size,c:color,q:qty,z:$('#czx').value.trim(),nm:$('#nmx').value.trim(),br:$('#brx').value.trim()});localStorage.cart=JSON.stringify(cart);location.href='shop.html?cart=1'}
-function ask(){const g=id=>$('#'+id).value.trim();if(!g('cn')||!g('cp'))return alert('Please enter your college name and phone number.');
-const m=`College bulk enquiry - ${C.storeName}\n\nCollege: ${g('cn')}\nSection: ${g('cs')}\nQuantity: ${g('cq')}\nPhone: ${g('cp')}`;window.open(`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(m)}`,'_blank')}
+function ask(){const g=id=>$('#'+id).value.trim();if(!g('cp'))return alert('Please enter your phone number.');
+const m=`College bulk enquiry - ${C.storeName}\n\nCollege: ${college}\nSection: ${g('cs')}\nQuantity: ${g('cq')}\nPhone: ${g('cp')}`;window.open(`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(m)}`,'_blank')}
 load();
 </script></body></html>
