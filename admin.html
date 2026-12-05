@@ -32,7 +32,7 @@ const h=()=>({Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'})
 const b64=s=>btoa(unescape(encodeURIComponent(s))),unb=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,''))));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const msg=t=>$('#msg').textContent=t;
-function fix(){P.forEach(p=>{if(!p.images){p.images=p.image?[p.image]:[]}delete p.image;if(!p.colors)p.colors=[];if(p.code===undefined)p.code='';if(p.description===undefined)p.description='';if(!p.reviews)p.reviews=[];if(p.sold===undefined)p.sold=0})}
+function fix(){P.forEach(p=>{if(!p.images){p.images=p.image?[p.image]:[]}delete p.image;if(!p.colors)p.colors=[];if(p.code===undefined)p.code='';if(p.description===undefined)p.description='';if(!p.reviews)p.reviews=[];if(p.sold===undefined)p.sold=0;if(p.college===undefined)p.college=''})}
 async function get(f){const r=await fetch(api+f+'?ref='+G.branch+'&t='+Date.now(),{headers:h()});if(!r.ok)return null;const j=await r.json();return{sha:j.sha,data:JSON.parse(unb(j.content))}}
 async function load(){const a=await get('products.json');if(!a){alert('Could not load products. Check the token, repo name and permissions.');return false}
 sha=a.sha;P=a.data;fix();const b=await get('banners.json');if(b){bsha=b.sha;B=b.data}else{bsha='';B=[]}return true}
@@ -44,7 +44,7 @@ function drawB(){$('#bl').innerHTML=B.length?B.map((b,i)=>`<div class="card"><di
 <label class="l">Headline<input value="${esc(b.title||'')}" onchange="B[${i}].title=this.value"></label>
 <label class="l">Short line<input value="${esc(b.sub||'')}" onchange="B[${i}].sub=this.value"></label>
 <label class="l">Button text<input value="${esc(b.btn||'')}" onchange="B[${i}].btn=this.value"></label>
-<label class="l">Button goes to (shop.html, bulk.html, or shop.html?cat=Hoodies)<input value="${esc(b.link||'shop.html')}" onchange="B[${i}].link=this.value"></label>
+<label class="l">Button goes to (shop.html, college.html, or shop.html?cat=Hoodies)<input value="${esc(b.link||'shop.html')}" onchange="B[${i}].link=this.value"></label>
 <div style="display:flex;gap:8px"><button class="g" onclick="mvb(${i},-1)">Move up</button><button class="g" onclick="mvb(${i},1)">Move down</button><button class="g" onclick="B.splice(${i},1);drawB()">Delete</button></div></div>`).join(''):'<p style="color:var(--mut)">No banners yet. Tap Add banner at the top.</p>'}
 function addb(){B.push({image:'',title:'New offer',sub:'',btn:'Shop now',link:'shop.html'});drawB()}
 function mvb(i,d){const j=i+d;if(j<0||j>=B.length)return;[B[i],B[j]]=[B[j],B[i]];drawB()}
@@ -54,9 +54,10 @@ c.getContext('2d').drawImage(im,0,0,c.width,c.height);const d=c.toDataURL('image
 const r=await fetch(api+path,{method:'PUT',headers:h(),body:JSON.stringify({message:'Add image',content:d,branch:G.branch})});res(r.ok?path:null)};im.src=URL.createObjectURL(f)})}
 async function upb(i,f){if(!f)return;msg('Uploading banner...');const p=await pic(f,'banner',1600);if(p){B[i].image=p;drawB();msg('Banner uploaded. Click Save changes.')}else msg('Banner upload failed.')}
 function draw(){$('#list').innerHTML=P.map((p,i)=>`<div class="card">
+<label class="l">College name (leave empty for a normal shop product, or type the exact college name)<input value="${esc(p.college)}" onchange="P[${i}].college=this.value.trim()"></label>
 <label class="l">Product code (you type it, for example PRN-001)<input value="${esc(p.code)}" onchange="P[${i}].code=this.value.trim()"></label>
 <label class="l">Name<input value="${esc(p.name)}" onchange="P[${i}].name=this.value"></label>
-<label class="l">Category (Hoodies, T-shirts, Round neck, Sweatshirts, Polo, or your own)<input value="${esc(p.category||'')}" onchange="P[${i}].category=this.value"></label>
+<label class="l">Category (Hoodies, T-shirts, Regular fit round neck, Oversized round neck, Polo, Jersey, or your own)<input value="${esc(p.category||'')}" onchange="P[${i}].category=this.value"></label>
 <label class="l">Price<input type="number" value="${p.price}" onchange="P[${i}].price=+this.value"></label>
 <label class="l">Sold so far (real number, leave 0 to hide)<input type="number" min="0" value="${p.sold}" onchange="P[${i}].sold=+this.value"></label>
 <label class="l">Description (shown on the product page)<textarea rows="4" onchange="P[${i}].description=this.value">${esc(p.description)}</textarea></label>
@@ -74,7 +75,7 @@ ${p.reviews.map((r,k)=>`<div class="rv"><div class="rr"><input value="${esc(r.na
 function mk(i,k){const a=P[i].images;a.unshift(a.splice(k,1)[0]);draw()}
 function rmi(i,k){P[i].images.splice(k,1);draw()}
 function sizes(i,v){const o=P[i].stock,n={};v.split(',').map(s=>s.trim()).filter(Boolean).forEach(s=>n[s]=o[s]||0);P[i].stock=n;draw()}
-function addp(){P.unshift({id:'p'+Date.now(),code:'',name:'New product',category:'Hoodies',price:0,sold:0,description:'',images:[],colors:['Black'],reviews:[],stock:{S:0,M:0,L:0}});draw()}
+function addp(){P.unshift({id:'p'+Date.now(),college:'',code:'',name:'New product',category:'Hoodies',price:0,sold:0,description:'',images:[],colors:['Black'],reviews:[],stock:{S:0,M:0,L:0}});draw()}
 function del(i){if(confirm('Delete '+P[i].name+'?')){P.splice(i,1);draw()}}
 async function up(i,files){const room=4-P[i].images.length;const list=[...files].slice(0,room);if(!list.length)return;
 msg('Uploading '+list.length+' picture(s)...');let ok=0;
