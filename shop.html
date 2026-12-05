@@ -40,13 +40,14 @@
 <nav class="bar" aria-label="Bottom"><a href="index.html"><svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z"/></svg>Home</a><a class="on" href="shop.html"><svg viewBox="0 0 24 24"><path d="M4 4h16l-1 5H5zM5 11h14v9H5z"/></svg>Shop</a><a href="college.html"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9zM5 13.2V17l7 4 7-4v-3.8L12 17z"/></svg>College</a><a href="bulk.html"><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4zM8 3h8v3H8z"/></svg>Bulk</a></nav>
 
 <script>
-const C=CONFIG,$=s=>document.querySelector(s);let P=[],cart=[],cat='';
+const C=CONFIG,$=s=>document.querySelector(s);let ALL=[],P=[],cart=[],cat='';
 try{cart=JSON.parse(localStorage.cart||'[]')}catch(e){}
 const money=n=>C.currency+Number(n).toLocaleString('en-IN');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function img(p){return (p.images&&p.images[0])||p.image||''}
 $('#ig').href=C.instagram;
-async function load(){try{P=await (await fetch('products.json?'+Date.now())).json()}catch(e){$('#grid').textContent='Could not load products. Refresh the page.'}
+async function load(){try{ALL=await (await fetch('products.json?'+Date.now())).json()}catch(e){$('#grid').textContent='Could not load products. Refresh the page.'}
+P=ALL.filter(p=>!(p.college&&p.college.trim()));
 const u=new URLSearchParams(location.search);cat=u.get('cat')||'';$('#q').value=u.get('q')||'';chips();draw();rc();if(u.get('cart'))$('#drawer').classList.add('o')}
 function chips(){const cs=['',...new Set(P.map(p=>p.category).filter(Boolean))];$('#chips').innerHTML=cs.map(c=>`<button class="chip ${c==cat?'on':''}" onclick="cat='${esc(c)}';chips();draw()">${c?esc(c):'All'}</button>`).join('')}
 function draw(){const q=$('#q').value.toLowerCase(),s=$('#sort').value;
@@ -54,10 +55,10 @@ let l=P.filter(p=>(!cat||p.category==cat)&&(p.name+' '+(p.category||'')+' '+(p.c
 if(s=='lo')l.sort((a,b)=>a.price-b.price);if(s=='hi')l.sort((a,b)=>b.price-a.price);
 $('#grid').innerHTML=l.length?l.map(p=>{const tot=Object.values(p.stock||{}).reduce((a,n)=>a+n,0);
 return `<a class="pc" href="product.html?id=${esc(p.id)}"><div class="pi">${img(p)?`<img src="${esc(img(p))}" alt="${esc(p.name)}" loading="lazy">`:''}${tot?'':'<span class="tag">Sold out</span>'}</div><div class="pb"><h3>${esc(p.name)}</h3><div class="cd">${p.code?esc(p.code)+' | ':''}${esc(p.category||'')}</div><div class="pr">${money(p.price)}</div></div></a>`}).join(''):'<p style="padding:20px 0">No products match. Clear the search or pick another category.</p>'}
-function total(){return cart.reduce((a,i)=>{const p=P.find(x=>x.id==i.id);return a+(p?p.price*i.q:0)},0)}
-function rc(){cart=cart.filter(i=>P.find(p=>p.id==i.id));localStorage.cart=JSON.stringify(cart);$('#c').textContent=cart.reduce((a,i)=>a+i.q,0);
-$('#items').innerHTML=cart.length?cart.map((i,k)=>{const p=P.find(x=>x.id==i.id);
-return `<div class="li"><span>${esc(p.name)}${p.code?' ('+esc(p.code)+')':''}<small>${i.c?esc(i.c)+', ':''}Size ${esc(i.s)} x ${i.q}${i.z?'<br>Custom: '+esc(i.z):''}${i.nm?'<br>Name on it: '+esc(i.nm):''}${i.br?'<br>Branch / number: '+esc(i.br):''}</small></span><span>${money(p.price*i.q)}<br><button class="btn" style="min-height:30px;padding:0 10px" onclick="rm(${k})" aria-label="Remove">x</button></span></div>`}).join(''):'<p class="small">Your cart is empty. Open a product and tap Add to cart.</p>';
+function total(){return cart.reduce((a,i)=>{const p=ALL.find(x=>x.id==i.id);return a+(p?p.price*i.q:0)},0)}
+function rc(){cart=cart.filter(i=>ALL.find(p=>p.id==i.id));localStorage.cart=JSON.stringify(cart);$('#c').textContent=cart.reduce((a,i)=>a+i.q,0);
+$('#items').innerHTML=cart.length?cart.map((i,k)=>{const p=ALL.find(x=>x.id==i.id);
+return `<div class="li"><span>${esc(p.name)}${p.code?' ('+esc(p.code)+')':''}<small>${p.college?esc(p.college)+'<br>':''}${i.c?esc(i.c)+', ':''}Size ${esc(i.s)} x ${i.q}${i.z?'<br>Custom: '+esc(i.z):''}${i.nm?'<br>Name on it: '+esc(i.nm):''}${i.br?'<br>Branch / number: '+esc(i.br):''}</small></span><span>${money(p.price*i.q)}<br><button class="btn" style="min-height:30px;padding:0 10px" onclick="rm(${k})" aria-label="Remove">x</button></span></div>`}).join(''):'<p class="small">Your cart is empty. Open a product and tap Add to cart.</p>';
 $('#t').textContent=money(total());$('#upi').disabled=!cart.length;$('#pay').classList.remove('o')}
 function rm(k){cart.splice(k,1);rc()}function tog(){$('#drawer').classList.toggle('o')}
 function form(){const g=id=>$('#'+id).value.trim();
@@ -72,7 +73,7 @@ window.payRef=ref;$('#pay').classList.add('o');$('#pay').scrollIntoView({behavio
 async function submitOrder(){const f=form();if(!f)return;
 if(!$('#tx').value.trim()){alert('Please enter the UPI transaction ID from your payment app, so we can match your payment.');return}
 if(!C.formspree||C.formspree.includes('FORM_ID')){alert('Order email is not set up yet. Please contact the shop on Instagram.');return}
-const lines=cart.map((i,k)=>{const p=P.find(x=>x.id==i.id);return `${k+1}. ${p.name}${p.code?' ['+p.code+']':''} | ${i.c||'-'} | Size ${i.s} | Qty ${i.q} | ${money(p.price*i.q)}${i.z?' | Custom: '+i.z:''}${i.nm?' | Name on it: '+i.nm:''}${i.br?' | Branch/number: '+i.br:''}`}).join('\n');
+const lines=cart.map((i,k)=>{const p=ALL.find(x=>x.id==i.id);return `${k+1}. ${p.name}${p.code?' ['+p.code+']':''}${p.college?' | College: '+p.college:''} | ${i.c||'-'} | Size ${i.s} | Qty ${i.q} | ${money(p.price*i.q)}${i.z?' | Custom: '+i.z:''}${i.nm?' | Name on it: '+i.nm:''}${i.br?' | Branch/number: '+i.br:''}`}).join('\n');
 const body={...f,_subject:'New order '+window.payRef+' - '+C.storeName,_replyto:f.email,order_number:window.payRef,items:lines,total:money(total()),upi_transaction_id:$('#tx').value.trim()};
 try{const r=await fetch(C.formspree,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
 if(!r.ok)throw 0;$('#ono').textContent=window.payRef;$('#pay').classList.remove('o');$('#done').classList.add('o');cart=[];rc();$('#done').scrollIntoView({behavior:'smooth'})}
